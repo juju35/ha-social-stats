@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-06
+
+### Fixes
+
+- Load the history as soon as the accounts' sensors appear, when the card was on screen before them (Home Assistant starting, an entry still loading): the changes and curves stayed empty until the page was reloaded
+- Name the network in each tile's accessible label, so that accounts sharing a name can be told apart
+
 ## 1.0.0 - 2026-12-06
 
 ### Features

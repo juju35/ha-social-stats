@@ -76,8 +76,10 @@ export class SocialCard extends HTMLElement {
       .join('|');
   }
 
+  // Also the first load: a card visible before its sensors exist (Home Assistant starting, an entry still loading)
+  // asked for nothing, and loads its history as soon as they appear.
   _reloadIfAccountsChanged() {
-    if (!this._visible || !this._historyAt) return;
+    if (!this._visible) return;
     var key = this._historyKey();
     if (key && key !== this._historyIds) this._loadHistory();
   }
@@ -418,7 +420,8 @@ export class SocialCard extends HTMLElement {
       ? `<svg class="spark" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="${path} L100,18 L0,18 Z"/>` +
         `<path class="line" d="${path}"/></svg>`
       : '<div class="spark-gap"></div>';
-    var label = `${a.name}, ${a.available ? socialFull(a.value, locale) : t.unavailable_short}`;
+    // The network first: several accounts often share one name.
+    var label = `${[a.network, a.name].filter(Boolean).join(' · ')}, ${a.available ? socialFull(a.value, locale) : t.unavailable_short}`;
     return `<div class="tile s-${st}${a.available ? '' : ' off'}" role="button" tabindex="0" data-i="${i}" data-entity="${socialEsc(a.entity)}" aria-label="${socialEsc(label)}"` +
       ` style="--c:${socialEsc(a.color)};--st:${color}">` +
       `<span class="badge">${socialEsc(badge)}</span>` +

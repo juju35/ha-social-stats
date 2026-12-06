@@ -1,7 +1,8 @@
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    # The workflows, and the local composite actions they use (build-frontend), whose pins drifted otherwise.
+    directories: ["/", "/.github/actions/*"]
     schedule:
       interval: monthly
     groups:

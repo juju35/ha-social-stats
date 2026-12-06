@@ -283,3 +283,34 @@ test("the history is read again as soon as the accounts change", () => {
   card._reloadIfAccountsChanged();
   assert.strictEqual(loads, 1);
 });
+
+test("a card on screen before its sensors loads their history once they appear", () => {
+  const card = new x.SocialCard();
+  let loads = 0;
+  card._loadHistory = () => {
+    loads += 1;
+    card._historyIds = card._historyKey();
+  };
+  card._config = { accounts: ["sensor.a"] };
+  card._visible = true;
+  card._hass = { states: {} };
+  card._reloadIfAccountsChanged();
+  assert.strictEqual(loads, 0);
+  card._hass = { states: { "sensor.a": { state: "1", attributes: {} } } };
+  card._reloadIfAccountsChanged();
+  assert.strictEqual(loads, 1);
+  card._reloadIfAccountsChanged();
+  assert.strictEqual(loads, 1);
+});
+
+test("the tiles name their network for screen readers", () => {
+  const card = new x.SocialCard();
+  const html = card._tileHtml(
+    x.SocialI18n.en,
+    { entity: "sensor.yt", name: "Lab", network: "YouTube", platform: "youtube", color: "#e53935", available: true, value: 12340, status: "up", delta: 5, metric: "none", secondary: null, stats: null, goal: null },
+    0,
+    "en",
+    {},
+  );
+  assert.match(html, /aria-label="YouTube · Lab, 12,340"/);
+});
