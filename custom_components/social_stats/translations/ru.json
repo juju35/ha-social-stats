@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Выберите платформу аккаунта, за которым хотите следить. Добавьте по одной записи на аккаунт.",
+        "menu_options": {
+          "youtube": "Канал YouTube",
+          "instagram": "Аккаунт Instagram",
+          "tiktok": "Аккаунт TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Канал YouTube",
+        "description": "Создайте ключ API в Google Cloud с включённым YouTube Data API v3. Подойдёт любой публичный канал.",
+        "data": {
+          "api_key": "Ключ API",
+          "channel": "Канал"
+        },
+        "data_description": {
+          "channel": "Его @идентификатор, ID (UC…) или URL."
+        }
+      },
+      "instagram": {
+        "title": "Аккаунт Instagram",
+        "description": "Аккаунт Business или Creator и приложение Meta с Instagram API with Instagram Login: вставьте токен доступа аккаунта. Он обновляется автоматически.",
+        "data": {
+          "access_token": "Токен доступа"
+        }
+      },
+      "tiktok": {
+        "title": "Аккаунт TikTok",
+        "description": "Приложение TikTok с Login Kit и областью user.info.stats: вставьте его ключ и секрет клиента, а также токен обновления аккаунта. Он обновляется автоматически.",
+        "data": {
+          "client_key": "Ключ клиента",
+          "client_secret": "Секрет клиента",
+          "refresh_token": "Токен обновления"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Новые учётные данные",
+        "description": "Учётные данные {account} отклонены. Введите новые для того же аккаунта.",
+        "data": {
+          "api_key": "Ключ API",
+          "access_token": "Токен доступа",
+          "client_key": "Ключ клиента",
+          "client_secret": "Секрет клиента",
+          "refresh_token": "Токен обновления"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ключ или токен отклонён, либо у него нет нужного разрешения.",
+      "cannot_connect": "Платформа недоступна. Повторите попытку позже.",
+      "rate_limited": "Квота платформы исчерпана. Повторите попытку позже.",
+      "channel_not_found": "Канал YouTube с таким идентификатором, ID или URL не найден."
+    },
+    "abort": {
+      "already_configured": "Этот аккаунт уже добавлен.",
+      "reauth_successful": "Учётные данные обновлены.",
+      "wrong_account": "Эти учётные данные принадлежат другому аккаунту."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметры Social Stats",
+        "data": {
+          "scan_interval": "Интервал обновления"
+        },
+        "data_description": {
+          "scan_interval": "Как часто получать счётчики. Не менее 15 минут."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Подписчики"
+      },
+      "subscribers": {
+        "name": "Подписчики"
+      },
+      "following": {
+        "name": "Подписки"
+      },
+      "posts": {
+        "name": "Публикации"
+      },
+      "views": {
+        "name": "Просмотры"
+      },
+      "likes": {
+        "name": "Отметки «Нравится»"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Обновить",
+      "description": "Получает счётчики сейчас. Вызов менее чем через 2 минуты после предыдущего пропускается.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Аккаунт",
+          "description": "Аккаунты для обновления. Все, если пусто."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Не загружено ни одного аккаунта Social Stats."
+    },
+    "refresh_failed": {
+      "message": "Не удалось обновить: {error}"
+    }
+  }
+}

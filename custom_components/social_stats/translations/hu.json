@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Válaszd ki a követni kívánt fiók platformját. Fiókonként egy bejegyzést adj hozzá.",
+        "menu_options": {
+          "youtube": "YouTube-csatorna",
+          "instagram": "Instagram-fiók",
+          "tiktok": "TikTok-fiók"
+        }
+      },
+      "youtube": {
+        "title": "YouTube-csatorna",
+        "description": "Hozz létre egy API-kulcsot a Google Cloudban, a YouTube Data API v3 engedélyezésével. Bármely nyilvános csatorna működik.",
+        "data": {
+          "api_key": "API-kulcs",
+          "channel": "Csatorna"
+        },
+        "data_description": {
+          "channel": "A @azonosítója, az ID-ja (UC…) vagy az URL-je."
+        }
+      },
+      "instagram": {
+        "title": "Instagram-fiók",
+        "description": "Business vagy Creator fiók és egy Meta-alkalmazás az Instagram API with Instagram Login szolgáltatással: illeszd be a fiók hozzáférési tokenjét. Automatikusan megújul.",
+        "data": {
+          "access_token": "Hozzáférési token"
+        }
+      },
+      "tiktok": {
+        "title": "TikTok-fiók",
+        "description": "TikTok-alkalmazás Login Kittel és a user.info.stats hatókörrel: illeszd be a kliens kulcsát és titkát, valamint a fiók frissítési tokenjét. Automatikusan megújul.",
+        "data": {
+          "client_key": "Kliens kulcs",
+          "client_secret": "Kliens titok",
+          "refresh_token": "Frissítési token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Új hitelesítő adatok",
+        "description": "{account} hitelesítő adatait elutasították. Adj meg újakat ugyanahhoz a fiókhoz.",
+        "data": {
+          "api_key": "API-kulcs",
+          "access_token": "Hozzáférési token",
+          "client_key": "Kliens kulcs",
+          "client_secret": "Kliens titok",
+          "refresh_token": "Frissítési token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "A kulcsot vagy a tokent elutasították, vagy hiányzik egy engedély.",
+      "cannot_connect": "A platform nem érhető el. Próbáld újra később.",
+      "rate_limited": "Elfogyott a platform kvótája. Próbáld újra később.",
+      "channel_not_found": "Nem található YouTube-csatorna ezzel az azonosítóval, ID-val vagy URL-lel."
+    },
+    "abort": {
+      "already_configured": "Ez a fiók már hozzá van adva.",
+      "reauth_successful": "A hitelesítő adatok frissítve.",
+      "wrong_account": "Ezek a hitelesítő adatok egy másik fiókhoz tartoznak."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Social Stats beállításai",
+        "data": {
+          "scan_interval": "Frissítési időköz"
+        },
+        "data_description": {
+          "scan_interval": "Milyen gyakran kérjük le a számlálókat. Legalább 15 perc."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Követők"
+      },
+      "subscribers": {
+        "name": "Feliratkozók"
+      },
+      "following": {
+        "name": "Követések"
+      },
+      "posts": {
+        "name": "Bejegyzések"
+      },
+      "views": {
+        "name": "Megtekintések"
+      },
+      "likes": {
+        "name": "Kedvelések"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Frissítés",
+      "description": "Most lekéri a számlálókat. Az előzőnél 2 percen belül érkező hívás kimarad.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Fiók",
+          "description": "A frissítendő fiókok. Ha üres, mindegyik."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Nincs betöltött Social Stats fiók."
+    },
+    "refresh_failed": {
+      "message": "A frissítés sikertelen: {error}"
+    }
+  }
+}

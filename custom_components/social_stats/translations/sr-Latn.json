@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Izaberite platformu naloga koji želite da pratite. Dodajte po jedan unos za svaki nalog.",
+        "menu_options": {
+          "youtube": "YouTube kanal",
+          "instagram": "Instagram nalog",
+          "tiktok": "TikTok nalog"
+        }
+      },
+      "youtube": {
+        "title": "YouTube kanal",
+        "description": "Napravite API ključ u Google Cloud-u sa uključenim YouTube Data API v3. Radi svaki javni kanal.",
+        "data": {
+          "api_key": "API ključ",
+          "channel": "Kanal"
+        },
+        "data_description": {
+          "channel": "Njegova @oznaka, ID (UC…) ili adresa."
+        }
+      },
+      "instagram": {
+        "title": "Instagram nalog",
+        "description": "Business ili Creator nalog i Meta aplikacija sa Instagram API i prijavom Instagram Login: nalepite pristupni token naloga. Automatski se obnavlja.",
+        "data": {
+          "access_token": "Pristupni token"
+        }
+      },
+      "tiktok": {
+        "title": "TikTok nalog",
+        "description": "TikTok aplikacija sa Login Kit i opsegom user.info.stats: nalepite njen ključ i tajnu klijenta, kao i token za osvežavanje naloga. Automatski se obnavlja.",
+        "data": {
+          "client_key": "Ključ klijenta",
+          "client_secret": "Tajna klijenta",
+          "refresh_token": "Token za osvežavanje"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Novi podaci za prijavu",
+        "description": "Podaci za prijavu naloga {account} su odbijeni. Unesite nove za isti nalog.",
+        "data": {
+          "api_key": "API ključ",
+          "access_token": "Pristupni token",
+          "client_key": "Ključ klijenta",
+          "client_secret": "Tajna klijenta",
+          "refresh_token": "Token za osvežavanje"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ključ ili token je odbijen ili mu nedostaje dozvola.",
+      "cannot_connect": "Platforma nije dostupna. Pokušajte kasnije.",
+      "rate_limited": "Kvota platforme je dostignuta. Pokušajte kasnije.",
+      "channel_not_found": "Nije pronađen YouTube kanal sa ovom oznakom, ID ili adresom."
+    },
+    "abort": {
+      "already_configured": "Ovaj nalog je već dodat.",
+      "reauth_successful": "Podaci za prijavu su ažurirani.",
+      "wrong_account": "Ovi podaci za prijavu pripadaju drugom nalogu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcije za Social Stats",
+        "data": {
+          "scan_interval": "Interval ažuriranja"
+        },
+        "data_description": {
+          "scan_interval": "Koliko često se preuzimaju brojači. Najmanje 15 minuta."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Pratioci"
+      },
+      "subscribers": {
+        "name": "Pretplatnici"
+      },
+      "following": {
+        "name": "Prati"
+      },
+      "posts": {
+        "name": "Objave"
+      },
+      "views": {
+        "name": "Pregledi"
+      },
+      "likes": {
+        "name": "Sviđanja"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Osveži",
+      "description": "Odmah preuzima brojače. Poziv manje od 2 minuta posle prethodnog se preskače.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Nalog",
+          "description": "Nalozi za osvežavanje. Svi, ako je prazno."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Nijedan Social Stats nalog nije učitan."
+    },
+    "refresh_failed": {
+      "message": "Ažuriranje nije uspelo: {error}"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "social_stats",
+  "name": "Social Stats",
+  "after_dependencies": ["lovelace"],
+  "categories": ["media_entertainment"],
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/juju35/ha-social-stats",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/juju35/ha-social-stats/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

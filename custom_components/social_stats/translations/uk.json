@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Виберіть платформу облікового запису, за яким хочете стежити. Додайте по одному запису на обліковий запис.",
+        "menu_options": {
+          "youtube": "Канал YouTube",
+          "instagram": "Обліковий запис Instagram",
+          "tiktok": "Обліковий запис TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Канал YouTube",
+        "description": "Створіть ключ API в Google Cloud з увімкненим YouTube Data API v3. Підійде будь-який публічний канал.",
+        "data": {
+          "api_key": "Ключ API",
+          "channel": "Канал"
+        },
+        "data_description": {
+          "channel": "Його @ідентифікатор, ID (UC…) або URL."
+        }
+      },
+      "instagram": {
+        "title": "Обліковий запис Instagram",
+        "description": "Обліковий запис Business або Creator і застосунок Meta з Instagram API with Instagram Login: вставте токен доступу облікового запису. Він оновлюється автоматично.",
+        "data": {
+          "access_token": "Токен доступу"
+        }
+      },
+      "tiktok": {
+        "title": "Обліковий запис TikTok",
+        "description": "Застосунок TikTok з Login Kit і областю user.info.stats: вставте його ключ і секрет клієнта, а також токен оновлення облікового запису. Він оновлюється автоматично.",
+        "data": {
+          "client_key": "Ключ клієнта",
+          "client_secret": "Секрет клієнта",
+          "refresh_token": "Токен оновлення"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Нові облікові дані",
+        "description": "Облікові дані {account} відхилено. Введіть нові для того самого облікового запису.",
+        "data": {
+          "api_key": "Ключ API",
+          "access_token": "Токен доступу",
+          "client_key": "Ключ клієнта",
+          "client_secret": "Секрет клієнта",
+          "refresh_token": "Токен оновлення"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ключ або токен відхилено, або йому бракує дозволу.",
+      "cannot_connect": "Платформа недоступна. Спробуйте пізніше.",
+      "rate_limited": "Квоту платформи вичерпано. Спробуйте пізніше.",
+      "channel_not_found": "Канал YouTube з таким ідентифікатором, ID або URL не знайдено."
+    },
+    "abort": {
+      "already_configured": "Цей обліковий запис уже додано.",
+      "reauth_successful": "Облікові дані оновлено.",
+      "wrong_account": "Ці облікові дані належать іншому обліковому запису."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметри Social Stats",
+        "data": {
+          "scan_interval": "Інтервал оновлення"
+        },
+        "data_description": {
+          "scan_interval": "Як часто отримувати лічильники. Щонайменше 15 хвилин."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Підписники"
+      },
+      "subscribers": {
+        "name": "Підписники"
+      },
+      "following": {
+        "name": "Підписки"
+      },
+      "posts": {
+        "name": "Дописи"
+      },
+      "views": {
+        "name": "Перегляди"
+      },
+      "likes": {
+        "name": "Вподобання"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Оновити",
+      "description": "Отримує лічильники зараз. Виклик менш ніж через 2 хвилини після попереднього пропускається.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Обліковий запис",
+          "description": "Облікові записи для оновлення. Усі, якщо порожньо."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Не завантажено жодного облікового запису Social Stats."
+    },
+    "refresh_failed": {
+      "message": "Не вдалося оновити: {error}"
+    }
+  }
+}

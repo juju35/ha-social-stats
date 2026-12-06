@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Välj plattform för kontot du vill följa. Lägg till en post per konto.",
+        "menu_options": {
+          "youtube": "YouTube-kanal",
+          "instagram": "Instagram-konto",
+          "tiktok": "TikTok-konto"
+        }
+      },
+      "youtube": {
+        "title": "YouTube-kanal",
+        "description": "Skapa en API-nyckel i Google Cloud med YouTube Data API v3 aktiverat. Alla offentliga kanaler fungerar.",
+        "data": {
+          "api_key": "API-nyckel",
+          "channel": "Kanal"
+        },
+        "data_description": {
+          "channel": "Dess @handle, dess ID (UC…) eller dess URL."
+        }
+      },
+      "instagram": {
+        "title": "Instagram-konto",
+        "description": "Ett Business- eller Creator-konto och en Meta-app med Instagram API with Instagram Login: klistra in kontots åtkomsttoken. Den förnyas automatiskt.",
+        "data": {
+          "access_token": "Åtkomsttoken"
+        }
+      },
+      "tiktok": {
+        "title": "TikTok-konto",
+        "description": "En TikTok-app med Login Kit och scopet user.info.stats: klistra in dess klientnyckel och klienthemlighet samt en uppdateringstoken för kontot. Den förnyas automatiskt.",
+        "data": {
+          "client_key": "Klientnyckel",
+          "client_secret": "Klienthemlighet",
+          "refresh_token": "Uppdateringstoken"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nya inloggningsuppgifter",
+        "description": "Inloggningsuppgifterna för {account} avvisades. Ange nya för samma konto.",
+        "data": {
+          "api_key": "API-nyckel",
+          "access_token": "Åtkomsttoken",
+          "client_key": "Klientnyckel",
+          "client_secret": "Klienthemlighet",
+          "refresh_token": "Uppdateringstoken"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nyckeln eller token avvisades, eller saknar en behörighet.",
+      "cannot_connect": "Plattformen kan inte nås. Försök igen senare.",
+      "rate_limited": "Plattformens kvot är nådd. Försök igen senare.",
+      "channel_not_found": "Ingen YouTube-kanal hittades med detta handle, ID eller URL."
+    },
+    "abort": {
+      "already_configured": "Det här kontot är redan tillagt.",
+      "reauth_successful": "Inloggningsuppgifterna har uppdaterats.",
+      "wrong_account": "Dessa inloggningsuppgifter tillhör ett annat konto."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alternativ för Social Stats",
+        "data": {
+          "scan_interval": "Uppdateringsintervall"
+        },
+        "data_description": {
+          "scan_interval": "Hur ofta räknarna hämtas. Minst 15 minuter."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Följare"
+      },
+      "subscribers": {
+        "name": "Prenumeranter"
+      },
+      "following": {
+        "name": "Följer"
+      },
+      "posts": {
+        "name": "Inlägg"
+      },
+      "views": {
+        "name": "Visningar"
+      },
+      "likes": {
+        "name": "Gilla-markeringar"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Uppdatera",
+      "description": "Hämtar räknarna nu. Ett anrop mindre än 2 minuter efter det föregående hoppas över.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "Kontona som ska uppdateras. Alla om tomt."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Inget Social Stats-konto är inläst."
+    },
+    "refresh_failed": {
+      "message": "Uppdateringen misslyckades: {error}"
+    }
+  }
+}

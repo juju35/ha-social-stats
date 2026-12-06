@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Pick the platform of the account to follow. Add one entry per account.",
+        "menu_options": {
+          "youtube": "YouTube channel",
+          "instagram": "Instagram account",
+          "tiktok": "TikTok account"
+        }
+      },
+      "youtube": {
+        "title": "YouTube channel",
+        "description": "Create an API key in Google Cloud with the YouTube Data API v3 enabled. Any public channel works.",
+        "data": {
+          "api_key": "API key",
+          "channel": "Channel"
+        },
+        "data_description": {
+          "channel": "Its @handle, its ID (UC…) or its URL."
+        }
+      },
+      "instagram": {
+        "title": "Instagram account",
+        "description": "A Business or Creator account and a Meta app with the Instagram API with Instagram Login: paste the account's access token. It is refreshed automatically.",
+        "data": {
+          "access_token": "Access token"
+        }
+      },
+      "tiktok": {
+        "title": "TikTok account",
+        "description": "A TikTok app with Login Kit and the user.info.stats scope: paste its client key and secret, and a refresh token of the account. It is renewed automatically.",
+        "data": {
+          "client_key": "Client key",
+          "client_secret": "Client secret",
+          "refresh_token": "Refresh token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New credentials",
+        "description": "The credentials of {account} were rejected. Enter new ones for the same account.",
+        "data": {
+          "api_key": "API key",
+          "access_token": "Access token",
+          "client_key": "Client key",
+          "client_secret": "Client secret",
+          "refresh_token": "Refresh token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The key or token was rejected, or lacks a permission.",
+      "cannot_connect": "Cannot reach the platform. Try again later.",
+      "rate_limited": "The platform's quota is reached. Try again later.",
+      "channel_not_found": "No YouTube channel found with this handle, ID or URL."
+    },
+    "abort": {
+      "already_configured": "This account is already added.",
+      "reauth_successful": "Credentials updated.",
+      "wrong_account": "These credentials belong to another account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Social Stats options",
+        "data": {
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "scan_interval": "How often the counts are fetched. 15 minutes at least."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Followers"
+      },
+      "subscribers": {
+        "name": "Subscribers"
+      },
+      "following": {
+        "name": "Following"
+      },
+      "posts": {
+        "name": "Posts"
+      },
+      "views": {
+        "name": "Views"
+      },
+      "likes": {
+        "name": "Likes"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Refresh",
+      "description": "Fetches the counts now. A call less than 2 minutes after the previous one is skipped.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "The accounts to refresh. All of them when empty."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "No Social Stats account is loaded."
+    },
+    "refresh_failed": {
+      "message": "Update failed: {error}"
+    }
+  }
+}

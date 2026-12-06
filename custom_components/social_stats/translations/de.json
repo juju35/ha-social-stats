@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Wähle die Plattform des Kontos, dem du folgen möchtest. Füge einen Eintrag pro Konto hinzu.",
+        "menu_options": {
+          "youtube": "YouTube-Kanal",
+          "instagram": "Instagram-Konto",
+          "tiktok": "TikTok-Konto"
+        }
+      },
+      "youtube": {
+        "title": "YouTube-Kanal",
+        "description": "Erstelle in Google Cloud einen API-Schlüssel mit aktivierter YouTube Data API v3. Jeder öffentliche Kanal funktioniert.",
+        "data": {
+          "api_key": "API-Schlüssel",
+          "channel": "Kanal"
+        },
+        "data_description": {
+          "channel": "Sein @Handle, seine ID (UC…) oder seine URL."
+        }
+      },
+      "instagram": {
+        "title": "Instagram-Konto",
+        "description": "Ein Business- oder Creator-Konto und eine Meta-App mit der Instagram API with Instagram Login: Füge das Zugriffstoken des Kontos ein. Es wird automatisch erneuert.",
+        "data": {
+          "access_token": "Zugriffstoken"
+        }
+      },
+      "tiktok": {
+        "title": "TikTok-Konto",
+        "description": "Eine TikTok-App mit Login Kit und dem Scope user.info.stats: Füge ihren Client-Schlüssel und ihr Client-Geheimnis sowie ein Aktualisierungstoken des Kontos ein. Es wird automatisch erneuert.",
+        "data": {
+          "client_key": "Client-Schlüssel",
+          "client_secret": "Client-Geheimnis",
+          "refresh_token": "Aktualisierungstoken"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neue Zugangsdaten",
+        "description": "Die Zugangsdaten von {account} wurden abgelehnt. Gib neue für dasselbe Konto ein.",
+        "data": {
+          "api_key": "API-Schlüssel",
+          "access_token": "Zugriffstoken",
+          "client_key": "Client-Schlüssel",
+          "client_secret": "Client-Geheimnis",
+          "refresh_token": "Aktualisierungstoken"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Der Schlüssel oder das Token wurde abgelehnt oder es fehlt eine Berechtigung.",
+      "cannot_connect": "Die Plattform ist nicht erreichbar. Versuche es später erneut.",
+      "rate_limited": "Das Kontingent der Plattform ist erreicht. Versuche es später erneut.",
+      "channel_not_found": "Kein YouTube-Kanal mit diesem Handle, dieser ID oder URL gefunden."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits hinzugefügt.",
+      "reauth_successful": "Zugangsdaten aktualisiert.",
+      "wrong_account": "Diese Zugangsdaten gehören zu einem anderen Konto."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Social Stats-Optionen",
+        "data": {
+          "scan_interval": "Aktualisierungsintervall"
+        },
+        "data_description": {
+          "scan_interval": "Wie oft die Zähler abgerufen werden. Mindestens 15 Minuten."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Follower"
+      },
+      "subscribers": {
+        "name": "Abonnenten"
+      },
+      "following": {
+        "name": "Gefolgt"
+      },
+      "posts": {
+        "name": "Beiträge"
+      },
+      "views": {
+        "name": "Aufrufe"
+      },
+      "likes": {
+        "name": "Likes"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Aktualisieren",
+      "description": "Ruft die Zähler jetzt ab. Ein Aufruf weniger als 2 Minuten nach dem vorherigen wird übersprungen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "Die zu aktualisierenden Konten. Alle, wenn leer."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Kein Social Stats-Konto ist geladen."
+    },
+    "refresh_failed": {
+      "message": "Aktualisierung fehlgeschlagen: {error}"
+    }
+  }
+}

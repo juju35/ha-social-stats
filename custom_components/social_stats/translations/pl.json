@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Wybierz platformę konta, które chcesz obserwować. Dodaj jeden wpis na konto.",
+        "menu_options": {
+          "youtube": "Kanał YouTube",
+          "instagram": "Konto Instagram",
+          "tiktok": "Konto TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Kanał YouTube",
+        "description": "Utwórz klucz API w Google Cloud z włączonym YouTube Data API v3. Działa każdy publiczny kanał.",
+        "data": {
+          "api_key": "Klucz API",
+          "channel": "Kanał"
+        },
+        "data_description": {
+          "channel": "Jego @identyfikator, ID (UC…) lub adres URL."
+        }
+      },
+      "instagram": {
+        "title": "Konto Instagram",
+        "description": "Konto Business lub Creator i aplikacja Meta z Instagram API with Instagram Login: wklej token dostępu konta. Jest odnawiany automatycznie.",
+        "data": {
+          "access_token": "Token dostępu"
+        }
+      },
+      "tiktok": {
+        "title": "Konto TikTok",
+        "description": "Aplikacja TikTok z Login Kit i zakresem user.info.stats: wklej jej klucz i sekret klienta oraz token odświeżania konta. Jest odnawiany automatycznie.",
+        "data": {
+          "client_key": "Klucz klienta",
+          "client_secret": "Sekret klienta",
+          "refresh_token": "Token odświeżania"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nowe dane logowania",
+        "description": "Dane logowania {account} zostały odrzucone. Wprowadź nowe dla tego samego konta.",
+        "data": {
+          "api_key": "Klucz API",
+          "access_token": "Token dostępu",
+          "client_key": "Klucz klienta",
+          "client_secret": "Sekret klienta",
+          "refresh_token": "Token odświeżania"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Klucz lub token został odrzucony albo brakuje mu uprawnienia.",
+      "cannot_connect": "Nie można połączyć się z platformą. Spróbuj później.",
+      "rate_limited": "Wyczerpano limit platformy. Spróbuj później.",
+      "channel_not_found": "Nie znaleziono kanału YouTube o tym identyfikatorze, ID lub adresie URL."
+    },
+    "abort": {
+      "already_configured": "To konto jest już dodane.",
+      "reauth_successful": "Dane logowania zaktualizowane.",
+      "wrong_account": "Te dane logowania należą do innego konta."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje Social Stats",
+        "data": {
+          "scan_interval": "Interwał aktualizacji"
+        },
+        "data_description": {
+          "scan_interval": "Jak często pobierane są liczniki. Co najmniej 15 minut."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Obserwujący"
+      },
+      "subscribers": {
+        "name": "Subskrybenci"
+      },
+      "following": {
+        "name": "Obserwowani"
+      },
+      "posts": {
+        "name": "Posty"
+      },
+      "views": {
+        "name": "Wyświetlenia"
+      },
+      "likes": {
+        "name": "Polubienia"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Odśwież",
+      "description": "Pobiera liczniki teraz. Wywołanie wcześniej niż 2 minuty po poprzednim jest pomijane.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "Konta do odświeżenia. Wszystkie, jeśli puste."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Nie załadowano żadnego konta Social Stats."
+    },
+    "refresh_failed": {
+      "message": "Aktualizacja nie powiodła się: {error}"
+    }
+  }
+}

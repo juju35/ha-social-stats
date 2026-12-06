@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Vælg platformen for den konto, du vil følge. Tilføj én post pr. konto.",
+        "menu_options": {
+          "youtube": "YouTube-kanal",
+          "instagram": "Instagram-konto",
+          "tiktok": "TikTok-konto"
+        }
+      },
+      "youtube": {
+        "title": "YouTube-kanal",
+        "description": "Opret en API-nøgle i Google Cloud med YouTube Data API v3 aktiveret. Enhver offentlig kanal virker.",
+        "data": {
+          "api_key": "API-nøgle",
+          "channel": "Kanal"
+        },
+        "data_description": {
+          "channel": "Dens @handle, dens ID (UC…) eller dens URL."
+        }
+      },
+      "instagram": {
+        "title": "Instagram-konto",
+        "description": "En Business- eller Creator-konto og en Meta-app med Instagram API with Instagram Login: indsæt kontoens adgangstoken. Det fornyes automatisk.",
+        "data": {
+          "access_token": "Adgangstoken"
+        }
+      },
+      "tiktok": {
+        "title": "TikTok-konto",
+        "description": "En TikTok-app med Login Kit og scopet user.info.stats: indsæt dens klientnøgle og klienthemmelighed samt et opdateringstoken for kontoen. Det fornyes automatisk.",
+        "data": {
+          "client_key": "Klientnøgle",
+          "client_secret": "Klienthemmelighed",
+          "refresh_token": "Opdateringstoken"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nye loginoplysninger",
+        "description": "Loginoplysningerne for {account} blev afvist. Indtast nye for den samme konto.",
+        "data": {
+          "api_key": "API-nøgle",
+          "access_token": "Adgangstoken",
+          "client_key": "Klientnøgle",
+          "client_secret": "Klienthemmelighed",
+          "refresh_token": "Opdateringstoken"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nøglen eller tokenet blev afvist, eller der mangler en tilladelse.",
+      "cannot_connect": "Platformen kan ikke nås. Prøv igen senere.",
+      "rate_limited": "Platformens kvote er nået. Prøv igen senere.",
+      "channel_not_found": "Ingen YouTube-kanal fundet med dette handle, ID eller URL."
+    },
+    "abort": {
+      "already_configured": "Denne konto er allerede tilføjet.",
+      "reauth_successful": "Loginoplysninger opdateret.",
+      "wrong_account": "Disse loginoplysninger tilhører en anden konto."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indstillinger for Social Stats",
+        "data": {
+          "scan_interval": "Opdateringsinterval"
+        },
+        "data_description": {
+          "scan_interval": "Hvor ofte tællerne hentes. Mindst 15 minutter."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Følgere"
+      },
+      "subscribers": {
+        "name": "Abonnenter"
+      },
+      "following": {
+        "name": "Følger"
+      },
+      "posts": {
+        "name": "Opslag"
+      },
+      "views": {
+        "name": "Visninger"
+      },
+      "likes": {
+        "name": "Likes"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Opdater",
+      "description": "Henter tællerne nu. Et kald mindre end 2 minutter efter det forrige springes over.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "De konti, der skal opdateres. Alle, hvis tom."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Ingen Social Stats-konto er indlæst."
+    },
+    "refresh_failed": {
+      "message": "Opdatering mislykkedes: {error}"
+    }
+  }
+}
