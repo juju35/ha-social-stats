@@ -89,6 +89,15 @@ async def test_youtube_sensors(hass, youtube, stub_frontend):
     stub_frontend.assert_not_called()
 
 
+async def test_volatile_counts_stay_out_of_the_recorder(hass, youtube):
+    await _setup(hass, youtube)
+    entity = hass.data["entity_components"]["sensor"].get_entity("sensor.youtube_maker_lab_subscribers")
+    # Shown on the state (the cards read them), but not written with each state row.
+    assert {"views", "posts", "likes", "following", "stale", "last_error"} <= entity._unrecorded_attributes
+    assert "social_platform" not in entity._unrecorded_attributes
+    assert hass.states.get("sensor.youtube_maker_lab_subscribers").attributes["views"] == 1482300
+
+
 async def test_hidden_subscriber_count(hass, aioclient_mock):
     hidden = {
         "items": [
@@ -276,6 +285,8 @@ async def test_unload(hass, youtube):
         ("https://youtube.com/@Maker.Lab", {"forHandle": "@Maker.Lab"}),
         ("@makerlab", {"forHandle": "@makerlab"}),
         (" makerlab ", {"forHandle": "@makerlab"}),
+        ("https://www.youtube.com/user/MakerLabTV", {"forUsername": "MakerLabTV"}),
+        ("https://www.youtube.com/c/MakerLab/videos", {"forHandle": "@MakerLab"}),
     ],
 )
 def test_parse_channel(text, param):

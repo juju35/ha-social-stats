@@ -39,6 +39,9 @@ TIKTOK_PROFILE_FIELDS = "username,profile_deep_link"
 CHANNEL_ID = re.compile(r"^UC[\w-]{22}$")
 CHANNEL_IN_URL = re.compile(r"youtube\.com/channel/(UC[\w-]{22})", re.IGNORECASE)
 HANDLE_IN_URL = re.compile(r"youtube\.com/(@[\w.\-·]+)", re.IGNORECASE)
+# Older channel URLs: /user/NAME is a legacy username, /c/NAME a custom URL, which is nearly always the handle now.
+USER_IN_URL = re.compile(r"youtube\.com/user/([\w.\-]+)", re.IGNORECASE)
+CUSTOM_IN_URL = re.compile(r"youtube\.com/c/([\w.\-]+)", re.IGNORECASE)
 
 
 class SocialError(Exception):
@@ -57,11 +60,14 @@ class SocialNotFoundError(SocialError):
     """The account (YouTube channel) does not exist."""
 
 
-def account(platform: str, account_id: str, **values: Any) -> dict[str, Any]:
-    """The flat dict every client returns."""
+def account(platform: str, account_id: Any, **values: Any) -> dict[str, Any]:
+    """The flat dict every client returns. An answer without the account's id is refused: the id makes the entry's
+    unique id, and a missing one would make every such account the same."""
+    if account_id in (None, "", "None"):
+        raise SocialError(f"{platform} sent no account id")
     data: dict[str, Any] = {
         "platform": platform,
-        "account_id": account_id,
+        "account_id": str(account_id),
         "username": None,
         "name": None,
         "url": None,
@@ -107,6 +113,10 @@ def parse_channel(text: str) -> dict[str, str]:
         return {"id": match.group(1)}
     if match := HANDLE_IN_URL.search(value):
         return {"forHandle": match.group(1)}
+    if match := USER_IN_URL.search(value):
+        return {"forUsername": match.group(1)}
+    if match := CUSTOM_IN_URL.search(value):
+        return {"forHandle": f"@{match.group(1)}"}
     if CHANNEL_ID.match(value):
         return {"id": value}
     if value and not value.startswith("@"):
@@ -148,7 +158,7 @@ class YouTubeApi:
         avatar = next(
             (thumbs[k].get("url") for k in ("medium", "default", "high") if isinstance(thumbs.get(k), dict)), None
         )
-        channel_id = str(item.get("id"))
+        channel_id = str(item.get("id") or "")
         return account(
             PLATFORM_YOUTUBE,
             channel_id,
@@ -194,7 +204,7 @@ class InstagramApi:
         username = data.get("username")
         return account(
             PLATFORM_INSTAGRAM,
-            str(data.get("user_id") or data.get("id")),
+            data.get("user_id") or data.get("id"),
             username=f"@{username}" if username else None,
             name=data.get("name") or username,
             url=f"https://www.instagram.com/{username}/" if username else None,
@@ -299,7 +309,7 @@ class TikTokApi:
         username = user.get("username")
         return account(
             PLATFORM_TIKTOK,
-            str(user.get("open_id")),
+            user.get("open_id"),
             username=f"@{username}" if username else None,
             name=user.get("display_name") or username,
             url=user.get("profile_deep_link") or (f"https://www.tiktok.com/@{username}" if username else None),

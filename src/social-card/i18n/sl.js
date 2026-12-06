@@ -14,6 +14,7 @@ export default {
   status_flat: 'Stabilno',
   status_down: 'Upada',
   status_unknown: 'Zbiranje podatkov',
+  history_off: 'Brez zgodovine',
   stable: 'stabilno',
   goal: 'Cilj {goal}',
   goal_reached: 'Cilj dosežen',

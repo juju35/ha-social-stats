@@ -47,8 +47,10 @@ export class SocialCard extends HTMLElement {
     this._period = this._config.period;
     this.toggleAttribute?.('hide-title', this._config.show_title === false);
     this._headerKey = null;
-    this._historyIds = null;
-    if (this._hass) this._render();
+    if (this._hass) {
+      this._render();
+      this._reloadIfAccountsChanged();
+    }
   }
 
   set hass(hass) {
@@ -60,8 +62,24 @@ export class SocialCard extends HTMLElement {
       this._sig = sig;
       this._render();
     }
-    // The history is fetched again once it is older than its TTL (shared by the cards of the page).
+    // The history is fetched again once it is older than its TTL (shared by the cards of the page), or at once when
+    // the accounts changed (another `accounts`, a new account of the integration).
     if (this._visible && this._historyAt && Date.now() - this._historyAt > SOCIAL_HISTORY_TTL) this._loadHistory();
+    else this._reloadIfAccountsChanged();
+  }
+
+  // The entities whose history the card needs, as one key.
+  _historyKey() {
+    return this._accounts()
+      .map((a) => a.entity)
+      .filter((id) => this._hass?.states?.[id])
+      .join('|');
+  }
+
+  _reloadIfAccountsChanged() {
+    if (!this._visible || !this._historyAt) return;
+    var key = this._historyKey();
+    if (key && key !== this._historyIds) this._loadHistory();
   }
 
   get hass() {
@@ -136,7 +154,9 @@ export class SocialCard extends HTMLElement {
       .map((a) => {
         var st = hass.states[a.entity];
         var other = a.secondary_entity ? hass.states[a.secondary_entity]?.state : '';
-        return `${a.entity}=${st ? st.state : '∅'}|${st?.attributes?.stale ? 1 : 0}|${other}`;
+        var at = st?.attributes || {};
+        // The second figures are attributes of the followers sensor: they change without its state.
+        return `${a.entity}=${st ? st.state : '∅'}|${at.stale ? 1 : 0}|${other}|${at.views}|${at.likes}|${at.posts}|${at.following}`;
       })
       .join(';') + `#${hass.themes?.darkMode ? 1 : 0}#${hass.locale?.language || hass.language || ''}`;
   }
@@ -307,7 +327,8 @@ export class SocialCard extends HTMLElement {
     }
     chip.hidden = !anyData;
     chip.style.setProperty('--c', status === 'unknown' ? 'var(--disabled-text-color, #9e9e9e)' : socialStatusColor(status));
-    var label = t[`status_${status}`] || '';
+    // Without history (recorder unreachable, sensor excluded from it) the change can never be known: say so.
+    var label = status === 'unknown' && this._historyError ? t.history_off : t[`status_${status}`] || '';
     chip.querySelector('.txt').textContent = label;
     chip.title = label;
     var err = header.querySelector('.sub.error');
@@ -398,7 +419,7 @@ export class SocialCard extends HTMLElement {
         `<path class="line" d="${path}"/></svg>`
       : '<div class="spark-gap"></div>';
     var label = `${a.name}, ${a.available ? socialFull(a.value, locale) : t.unavailable_short}`;
-    return `<div class="tile s-${st}${a.available ? '' : ' off'}" role="button" tabindex="0" data-i="${i}" aria-label="${socialEsc(label)}"` +
+    return `<div class="tile s-${st}${a.available ? '' : ' off'}" role="button" tabindex="0" data-i="${i}" data-entity="${socialEsc(a.entity)}" aria-label="${socialEsc(label)}"` +
       ` style="--c:${socialEsc(a.color)};--st:${color}">` +
       `<span class="badge">${socialEsc(badge)}</span>` +
       `<div class="row"><span class="pill">${socialGlyph(a.platform)}<span class="dot"></span></span>` +
@@ -418,8 +439,9 @@ export class SocialCard extends HTMLElement {
     var tile = ev.target.closest?.('.tile');
     if (!tile) return;
     ev.stopPropagation();
-    var i = Number(tile.getAttribute('data-i'));
-    this._open = this._open === i ? null : i;
+    // The popup follows its account, not its place: the list may change while it is open.
+    var id = tile.getAttribute('data-entity');
+    this._open = this._open === id ? null : id;
     this._render();
     if (this._open !== null) this._root.querySelector('.popup .close')?.focus?.({ preventScroll: true });
   }
@@ -433,7 +455,7 @@ export class SocialCard extends HTMLElement {
 
   _renderPopup(t, m) {
     var popup = this._root.querySelector('.popup');
-    var a = this._open === null || this._open === undefined || this._compact() ? null : m.accounts[this._open];
+    var a = this._open === null || this._open === undefined || this._compact() ? null : m.accounts.find((x) => x.entity === this._open) || null;
     popup.hidden = !a;
     if (!a) {
       socialMorph(popup, '');

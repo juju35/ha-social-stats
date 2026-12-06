@@ -41,6 +41,9 @@ class SocialStatSensor(SocialEntity, SensorEntity):
     """One count of the account. The followers sensor carries the account and its other counts for the cards."""
 
     _attr_suggested_display_precision = 0
+    # The other counts change at nearly every update, the followers rarely: recorded with the state, they would write
+    # a row at each update and bloat the history the cards read. They have sensors of their own, which are recorded.
+    _unrecorded_attributes = frozenset({STAT_FOLLOWING, STAT_POSTS, STAT_VIEWS, STAT_LIKES, "stale", "last_error"})
 
     def __init__(self, coordinator: SocialCoordinator, key: str) -> None:
         # YouTube calls them subscribers.

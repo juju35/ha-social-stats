@@ -14,6 +14,7 @@ export default {
   status_flat: 'Стабільно',
   status_down: 'Спад',
   status_unknown: 'Збір даних',
+  history_off: 'Немає історії',
   stable: 'стабільно',
   goal: 'Ціль {goal}',
   goal_reached: 'Ціль досягнуто',

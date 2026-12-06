@@ -97,20 +97,23 @@ export function socialPeriodStats(points, current, period, now) {
   return { delta: delta, baseline: baseline, perDay: perDay, series: series, partial: before === null, current: last };
 }
 
-// The best day of the history: the largest gain between two consecutive local days, with the day it happened.
+// The best day of the history: the largest gain of one calendar day (local time), with the day it happened. The
+// recorder keeps changes only, so the value at the end of the day before is the last point before the day starts
+// (carried over the days without change): a gain is never spread over several days, nor a quiet day skipped.
 export function socialBestDay(points, current, now) {
   var all = (points || []).filter((p) => p.t <= now);
   if (current != null) all = all.concat([{ t: now, v: current }]);
-  var days = new Map();
+  var ends = new Map();
   for (var p of all) {
     var d = new Date(p.t);
-    days.set(`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`, { t: p.t, v: p.v });
+    ends.set(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), p);
   }
-  var list = Array.from(days.values());
   var best = null;
-  for (var i = 1; i < list.length; i++) {
-    var gain = list[i].v - list[i - 1].v;
-    if (gain > 0 && (!best || gain > best.gain)) best = { gain: gain, t: list[i].t };
+  for (var [start, last] of ends) {
+    var before = socialValueAt(all, start - 1);
+    if (before === null) continue;
+    var gain = last.v - before;
+    if (gain > 0 && (!best || gain > best.gain)) best = { gain: gain, t: last.t };
   }
   return best;
 }

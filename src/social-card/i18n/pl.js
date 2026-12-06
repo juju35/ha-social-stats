@@ -14,6 +14,7 @@ export default {
   status_flat: 'Stabilnie',
   status_down: 'Spadek',
   status_unknown: 'Zbieranie danych',
+  history_off: 'Brak historii',
   stable: 'stabilnie',
   goal: 'Cel {goal}',
   goal_reached: 'Cel osiągnięty',

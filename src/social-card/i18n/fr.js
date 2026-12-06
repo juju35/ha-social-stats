@@ -14,6 +14,7 @@ export default {
   status_flat: 'Stable',
   status_down: 'En baisse',
   status_unknown: 'Collecte en cours',
+  history_off: 'Pas d\'historique',
   stable: 'stable',
   goal: 'Palier {goal}',
   goal_reached: 'Palier atteint',

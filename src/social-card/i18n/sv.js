@@ -14,6 +14,7 @@ export default {
   status_flat: 'Stabil',
   status_down: 'Minskande',
   status_unknown: 'Samlar in data',
+  history_off: 'Ingen historik',
   stable: 'stabil',
   goal: 'Mål {goal}',
   goal_reached: 'Målet nått',

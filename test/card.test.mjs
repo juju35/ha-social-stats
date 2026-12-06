@@ -26,7 +26,7 @@ function load() {
     "socialParseHistory", "socialPeriodStats", "socialBestDay", "socialEta", "socialStatus", "socialPath", "socialAutoGoal",
     "socialAccountsOf", "socialReadAccount", "socialFindAccounts", "socialSafeUrl", "socialSigned", "socialCompact",
     "socialLang", "socialNight", "socialEditorSchema", "SocialI18n", "SOCIAL_DAY", "SOCIAL_SAMPLES", "socialFetchHistory",
-    "SOCIAL_HISTORY", "socialFmt",
+    "SOCIAL_HISTORY", "socialFmt", "SocialCard",
   ];
   vm.runInContext(`${readFileSync(BUNDLE, "utf8")}\n;globalThis.__x = { ${names.join(", ")} };`, sandbox);
   return { ...sandbox.__x, defined, cards: sandbox.window.customCards };
@@ -100,6 +100,27 @@ test("best day, goal and pace", () => {
   assert.strictEqual(x.socialAutoGoal(1000), 2000);
   assert.strictEqual(x.socialAutoGoal(0), 10);
   assert.strictEqual(x.socialAutoGoal(2400000), 2500000);
+});
+
+test("the best day counts one calendar day, carried over the days without change", () => {
+  const day = (n, h = 12) => new Date(2026, 10, n, h).getTime();
+  const now = day(30, 18);
+  // The +30 recorded on the 24th belongs to that day, the quiet days before carry 100; the 28th gains +20.
+  const points = [
+    { t: day(20), v: 100 },
+    { t: day(24), v: 130 },
+    { t: day(27, 23), v: 135 },
+    { t: day(28, 9), v: 150 },
+    { t: day(28, 20), v: 155 },
+  ];
+  const best = x.socialBestDay(points, 156, now);
+  assert.strictEqual(best.gain, 30);
+  assert.strictEqual(new Date(best.t).getDate(), 24);
+  const steady = x.socialBestDay([{ t: day(1), v: 10 }, { t: day(5), v: 12 }], 12, now);
+  assert.strictEqual(steady.gain, 2);
+  // Nothing known before the day: no gain can be told.
+  assert.strictEqual(x.socialBestDay([{ t: day(30, 1), v: 10 }], 15, now), null);
+  assert.strictEqual(x.socialBestDay([], 15, now), null);
 });
 
 test("the status of the header follows the sum of the known changes", () => {
@@ -227,4 +248,38 @@ test("a failed history request is not kept", async () => {
   const hass = { callWS: () => Promise.reject(new Error("no recorder")) };
   await assert.rejects(x.socialFetchHistory(hass, ["sensor.b"], NOW));
   assert.strictEqual(Object.keys(x.SOCIAL_HISTORY).includes("sensor.b"), false);
+});
+
+test("a change of a second figure redraws the card, without a change of followers", () => {
+  const card = new x.SocialCard();
+  card._config = { accounts: ["sensor.yt"] };
+  const hass = { states: { "sensor.yt": { state: "10", attributes: { social_platform: "youtube", views: 100 } } } };
+  card._hass = hass;
+  const before = card._signature(hass);
+  const after = card._signature({ states: { "sensor.yt": { state: "10", attributes: { social_platform: "youtube", views: 101 } } } });
+  assert.notStrictEqual(before, after);
+});
+
+test("the history is read again as soon as the accounts change", () => {
+  const card = new x.SocialCard();
+  let loads = 0;
+  card._loadHistory = () => {
+    loads += 1;
+  };
+  const states = { "sensor.a": { state: "1", attributes: {} }, "sensor.b": { state: "2", attributes: {} } };
+  card._hass = { states };
+  card._config = { accounts: ["sensor.a"] };
+  card._visible = true;
+  card._historyAt = Date.now();
+  card._historyIds = "sensor.a";
+  card._reloadIfAccountsChanged();
+  assert.strictEqual(loads, 0);
+  card._config = { accounts: ["sensor.a", "sensor.b"] };
+  card._reloadIfAccountsChanged();
+  assert.strictEqual(loads, 1);
+  // Not yet on screen: the first visibility loads it.
+  card._visible = false;
+  card._config = { accounts: ["sensor.b"] };
+  card._reloadIfAccountsChanged();
+  assert.strictEqual(loads, 1);
 });

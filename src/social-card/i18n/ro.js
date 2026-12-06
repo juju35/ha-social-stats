@@ -14,6 +14,7 @@ export default {
   status_flat: 'Stabil',
   status_down: 'În scădere',
   status_unknown: 'Se colectează date',
+  history_off: 'Fără istoric',
   stable: 'stabil',
   goal: 'Obiectiv {goal}',
   goal_reached: 'Obiectiv atins',

@@ -14,6 +14,7 @@ export default {
   status_flat: 'Stabil',
   status_down: 'Csökkenő',
   status_unknown: 'Adatgyűjtés folyamatban',
+  history_off: 'Nincs előzmény',
   stable: 'stabil',
   goal: 'Cél: {goal}',
   goal_reached: 'Cél elérve',

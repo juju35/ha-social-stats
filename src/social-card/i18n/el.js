@@ -14,6 +14,7 @@ export default {
   status_flat: 'Σταθερό',
   status_down: 'Σε πτώση',
   status_unknown: 'Συλλογή δεδομένων',
+  history_off: 'Χωρίς ιστορικό',
   stable: 'σταθερό',
   goal: 'Στόχος {goal}',
   goal_reached: 'Ο στόχος επιτεύχθηκε',

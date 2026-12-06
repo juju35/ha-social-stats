@@ -14,6 +14,7 @@ export default {
   status_flat: 'Stabils',
   status_down: 'Samazinās',
   status_unknown: 'Notiek datu vākšana',
+  history_off: 'Nav vēstures',
   stable: 'stabils',
   goal: 'Mērķis {goal}',
   goal_reached: 'Mērķis sasniegts',

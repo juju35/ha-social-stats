@@ -14,6 +14,7 @@ export default {
   status_flat: 'Stabilní',
   status_down: 'Klesá',
   status_unknown: 'Sbírají se data',
+  history_off: 'Bez historie',
   stable: 'stabilní',
   goal: 'Cíl {goal}',
   goal_reached: 'Cíl dosažen',

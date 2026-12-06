@@ -156,7 +156,7 @@ export function socialT(hass, config) {
 export function socialCompact(n, locale) {
   if (n == null || !Number.isFinite(n)) return '—';
   try {
-    return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: Math.abs(n) < 1e4 ? 1 : 1 }).format(n);
+    return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(n);
   } catch (e) {
     return String(Math.round(n));
   }

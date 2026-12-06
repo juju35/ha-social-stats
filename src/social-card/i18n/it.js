@@ -14,6 +14,7 @@ export default {
   status_flat: 'Stabile',
   status_down: 'In calo',
   status_unknown: 'Raccolta dati in corso',
+  history_off: 'Nessuno storico',
   stable: 'stabile',
   goal: 'Traguardo {goal}',
   goal_reached: 'Traguardo raggiunto',

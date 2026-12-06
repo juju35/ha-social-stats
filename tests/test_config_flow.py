@@ -177,3 +177,11 @@ async def test_options(hass, aioclient_mock):
     result = await hass.config_entries.options.async_configure(result["flow_id"], {CONF_SCAN_INTERVAL: 60.0})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert entry.options == {CONF_SCAN_INTERVAL: 60}
+
+
+async def test_an_answer_without_account_id_is_refused(hass, aioclient_mock):
+    aioclient_mock.get(INSTAGRAM_ME, json={**INSTAGRAM_OK, "user_id": None, "id": None})
+    result = await _start(hass, "instagram")
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_ACCESS_TOKEN: "ig-token"})
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "cannot_connect"}
