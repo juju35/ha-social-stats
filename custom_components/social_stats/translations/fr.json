@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Choisissez la plateforme du compte à suivre. Ajoutez une entrée par compte.",
+        "menu_options": {
+          "youtube": "Chaîne YouTube",
+          "instagram": "Compte Instagram",
+          "tiktok": "Compte TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Chaîne YouTube",
+        "description": "Créez une clé API dans Google Cloud avec la YouTube Data API v3 activée. Toute chaîne publique fonctionne.",
+        "data": {
+          "api_key": "Clé API",
+          "channel": "Chaîne"
+        },
+        "data_description": {
+          "channel": "Son @identifiant, son ID (UC…) ou son URL."
+        }
+      },
+      "instagram": {
+        "title": "Compte Instagram",
+        "description": "Un compte Business ou Creator et une app Meta avec l'Instagram API with Instagram Login : collez le jeton d'accès du compte. Il est renouvelé automatiquement.",
+        "data": {
+          "access_token": "Jeton d'accès"
+        }
+      },
+      "tiktok": {
+        "title": "Compte TikTok",
+        "description": "Une app TikTok avec Login Kit et le scope user.info.stats : collez sa clé et son secret client, et un jeton de rafraîchissement du compte. Il est renouvelé automatiquement.",
+        "data": {
+          "client_key": "Clé client",
+          "client_secret": "Secret client",
+          "refresh_token": "Jeton de rafraîchissement"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouveaux identifiants",
+        "description": "Les identifiants de {account} ont été refusés. Saisissez-en de nouveaux pour le même compte.",
+        "data": {
+          "api_key": "Clé API",
+          "access_token": "Jeton d'accès",
+          "client_key": "Clé client",
+          "client_secret": "Secret client",
+          "refresh_token": "Jeton de rafraîchissement"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "La clé ou le jeton a été refusé, ou il lui manque une autorisation.",
+      "cannot_connect": "Impossible de joindre la plateforme. Réessayez plus tard.",
+      "rate_limited": "Le quota de la plateforme est atteint. Réessayez plus tard.",
+      "channel_not_found": "Aucune chaîne YouTube trouvée avec cet identifiant, cet ID ou cette URL."
+    },
+    "abort": {
+      "already_configured": "Ce compte est déjà ajouté.",
+      "reauth_successful": "Identifiants mis à jour.",
+      "wrong_account": "Ces identifiants appartiennent à un autre compte."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options de Social Stats",
+        "data": {
+          "scan_interval": "Intervalle de mise à jour"
+        },
+        "data_description": {
+          "scan_interval": "Fréquence de récupération des compteurs. 15 minutes au minimum."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Abonnés"
+      },
+      "subscribers": {
+        "name": "Abonnés"
+      },
+      "following": {
+        "name": "Abonnements"
+      },
+      "posts": {
+        "name": "Publications"
+      },
+      "views": {
+        "name": "Vues"
+      },
+      "likes": {
+        "name": "J'aime"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Actualiser",
+      "description": "Récupère les compteurs maintenant. Un appel moins de 2 minutes après le précédent est ignoré.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Compte",
+          "description": "Les comptes à actualiser. Tous s'il est vide."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Aucun compte Social Stats n'est chargé."
+    },
+    "refresh_failed": {
+      "message": "Échec de la mise à jour : {error}"
+    }
+  }
+}

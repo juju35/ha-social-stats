@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Escolha a plataforma da conta que você quer seguir. Adicione uma entrada por conta.",
+        "menu_options": {
+          "youtube": "Canal do YouTube",
+          "instagram": "Conta do Instagram",
+          "tiktok": "Conta do TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Canal do YouTube",
+        "description": "Crie uma chave de API no Google Cloud com a YouTube Data API v3 ativada. Qualquer canal público serve.",
+        "data": {
+          "api_key": "Chave de API",
+          "channel": "Canal"
+        },
+        "data_description": {
+          "channel": "Seu @identificador, seu ID (UC…) ou sua URL."
+        }
+      },
+      "instagram": {
+        "title": "Conta do Instagram",
+        "description": "Uma conta Business ou Creator e um app da Meta com a Instagram API with Instagram Login: cole o token de acesso da conta. Ele é renovado automaticamente.",
+        "data": {
+          "access_token": "Token de acesso"
+        }
+      },
+      "tiktok": {
+        "title": "Conta do TikTok",
+        "description": "Um app do TikTok com Login Kit e o escopo user.info.stats: cole a chave e o segredo do cliente, e um token de atualização da conta. Ele é renovado automaticamente.",
+        "data": {
+          "client_key": "Chave de cliente",
+          "client_secret": "Segredo de cliente",
+          "refresh_token": "Token de atualização"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Novas credenciais",
+        "description": "As credenciais de {account} foram recusadas. Insira novas para a mesma conta.",
+        "data": {
+          "api_key": "Chave de API",
+          "access_token": "Token de acesso",
+          "client_key": "Chave de cliente",
+          "client_secret": "Segredo de cliente",
+          "refresh_token": "Token de atualização"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "A chave ou o token foi recusado, ou falta uma permissão.",
+      "cannot_connect": "Não foi possível acessar a plataforma. Tente novamente mais tarde.",
+      "rate_limited": "A cota da plataforma foi atingida. Tente novamente mais tarde.",
+      "channel_not_found": "Nenhum canal do YouTube encontrado com este identificador, ID ou URL."
+    },
+    "abort": {
+      "already_configured": "Esta conta já foi adicionada.",
+      "reauth_successful": "Credenciais atualizadas.",
+      "wrong_account": "Estas credenciais pertencem a outra conta."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do Social Stats",
+        "data": {
+          "scan_interval": "Intervalo de atualização"
+        },
+        "data_description": {
+          "scan_interval": "Com que frequência os contadores são obtidos. Pelo menos 15 minutos."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Seguidores"
+      },
+      "subscribers": {
+        "name": "Inscritos"
+      },
+      "following": {
+        "name": "Seguindo"
+      },
+      "posts": {
+        "name": "Publicações"
+      },
+      "views": {
+        "name": "Visualizações"
+      },
+      "likes": {
+        "name": "Curtidas"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Atualizar",
+      "description": "Obtém os contadores agora. Uma chamada feita menos de 2 minutos após a anterior é ignorada.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Conta",
+          "description": "As contas a atualizar. Todas, se estiver vazio."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Nenhuma conta do Social Stats foi carregada."
+    },
+    "refresh_failed": {
+      "message": "Falha na atualização: {error}"
+    }
+  }
+}

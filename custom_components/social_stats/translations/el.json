@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Επιλέξτε την πλατφόρμα του λογαριασμού που θέλετε να παρακολουθείτε. Προσθέστε μία καταχώριση ανά λογαριασμό.",
+        "menu_options": {
+          "youtube": "Κανάλι YouTube",
+          "instagram": "Λογαριασμός Instagram",
+          "tiktok": "Λογαριασμός TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Κανάλι YouTube",
+        "description": "Δημιουργήστε ένα κλειδί API στο Google Cloud με ενεργό το YouTube Data API v3. Λειτουργεί οποιοδήποτε δημόσιο κανάλι.",
+        "data": {
+          "api_key": "Κλειδί API",
+          "channel": "Κανάλι"
+        },
+        "data_description": {
+          "channel": "Το @αναγνωριστικό του, το ID του (UC…) ή το URL του."
+        }
+      },
+      "instagram": {
+        "title": "Λογαριασμός Instagram",
+        "description": "Λογαριασμός Business ή Creator και εφαρμογή Meta με το Instagram API with Instagram Login: επικολλήστε το διακριτικό πρόσβασης του λογαριασμού. Ανανεώνεται αυτόματα.",
+        "data": {
+          "access_token": "Διακριτικό πρόσβασης"
+        }
+      },
+      "tiktok": {
+        "title": "Λογαριασμός TikTok",
+        "description": "Εφαρμογή TikTok με Login Kit και το εύρος user.info.stats: επικολλήστε το κλειδί και το μυστικό πελάτη, καθώς και ένα διακριτικό ανανέωσης του λογαριασμού. Ανανεώνεται αυτόματα.",
+        "data": {
+          "client_key": "Κλειδί πελάτη",
+          "client_secret": "Μυστικό πελάτη",
+          "refresh_token": "Διακριτικό ανανέωσης"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Νέα διαπιστευτήρια",
+        "description": "Τα διαπιστευτήρια του {account} απορρίφθηκαν. Εισαγάγετε νέα για τον ίδιο λογαριασμό.",
+        "data": {
+          "api_key": "Κλειδί API",
+          "access_token": "Διακριτικό πρόσβασης",
+          "client_key": "Κλειδί πελάτη",
+          "client_secret": "Μυστικό πελάτη",
+          "refresh_token": "Διακριτικό ανανέωσης"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Το κλειδί ή το διακριτικό απορρίφθηκε ή του λείπει μια άδεια.",
+      "cannot_connect": "Η πλατφόρμα δεν είναι προσβάσιμη. Δοκιμάστε αργότερα.",
+      "rate_limited": "Το όριο της πλατφόρμας εξαντλήθηκε. Δοκιμάστε αργότερα.",
+      "channel_not_found": "Δεν βρέθηκε κανάλι YouTube με αυτό το αναγνωριστικό, ID ή URL."
+    },
+    "abort": {
+      "already_configured": "Αυτός ο λογαριασμός έχει ήδη προστεθεί.",
+      "reauth_successful": "Τα διαπιστευτήρια ενημερώθηκαν.",
+      "wrong_account": "Αυτά τα διαπιστευτήρια ανήκουν σε άλλον λογαριασμό."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Επιλογές Social Stats",
+        "data": {
+          "scan_interval": "Διάστημα ενημέρωσης"
+        },
+        "data_description": {
+          "scan_interval": "Πόσο συχνά λαμβάνονται οι μετρητές. Τουλάχιστον 15 λεπτά."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Ακόλουθοι"
+      },
+      "subscribers": {
+        "name": "Συνδρομητές"
+      },
+      "following": {
+        "name": "Ακολουθεί"
+      },
+      "posts": {
+        "name": "Δημοσιεύσεις"
+      },
+      "views": {
+        "name": "Προβολές"
+      },
+      "likes": {
+        "name": "Μου αρέσει"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Ανανέωση",
+      "description": "Λαμβάνει τώρα τους μετρητές. Μια κλήση λιγότερο από 2 λεπτά μετά την προηγούμενη παραλείπεται.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Λογαριασμός",
+          "description": "Οι λογαριασμοί προς ανανέωση. Όλοι, αν είναι κενό."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Δεν έχει φορτωθεί κανένας λογαριασμός Social Stats."
+    },
+    "refresh_failed": {
+      "message": "Η ενημέρωση απέτυχε: {error}"
+    }
+  }
+}

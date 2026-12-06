@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Izvēlies sekojamā konta platformu. Pievieno vienu ierakstu katram kontam.",
+        "menu_options": {
+          "youtube": "YouTube kanāls",
+          "instagram": "Instagram konts",
+          "tiktok": "TikTok konts"
+        }
+      },
+      "youtube": {
+        "title": "YouTube kanāls",
+        "description": "Izveido API atslēgu Google Cloud ar ieslēgtu YouTube Data API v3. Der jebkurš publisks kanāls.",
+        "data": {
+          "api_key": "API atslēga",
+          "channel": "Kanāls"
+        },
+        "data_description": {
+          "channel": "Tā @identifikators, ID (UC…) vai URL."
+        }
+      },
+      "instagram": {
+        "title": "Instagram konts",
+        "description": "Business vai Creator konts un Meta lietotne ar Instagram API with Instagram Login: ielīmē konta piekļuves pilnvaru. Tā tiek atjaunota automātiski.",
+        "data": {
+          "access_token": "Piekļuves pilnvara"
+        }
+      },
+      "tiktok": {
+        "title": "TikTok konts",
+        "description": "TikTok lietotne ar Login Kit un tvērumu user.info.stats: ielīmē tās klienta atslēgu un noslēpumu, kā arī konta atsvaidzināšanas pilnvaru. Tā tiek atjaunota automātiski.",
+        "data": {
+          "client_key": "Klienta atslēga",
+          "client_secret": "Klienta noslēpums",
+          "refresh_token": "Atsvaidzināšanas pilnvara"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Jauni akreditācijas dati",
+        "description": "{account} akreditācijas dati tika noraidīti. Ievadi jaunus tam pašam kontam.",
+        "data": {
+          "api_key": "API atslēga",
+          "access_token": "Piekļuves pilnvara",
+          "client_key": "Klienta atslēga",
+          "client_secret": "Klienta noslēpums",
+          "refresh_token": "Atsvaidzināšanas pilnvara"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Atslēga vai pilnvara tika noraidīta, vai tai trūkst atļaujas.",
+      "cannot_connect": "Platforma nav sasniedzama. Mēģini vēlāk.",
+      "rate_limited": "Platformas kvota ir sasniegta. Mēģini vēlāk.",
+      "channel_not_found": "Netika atrasts neviens YouTube kanāls ar šo identifikatoru, ID vai URL."
+    },
+    "abort": {
+      "already_configured": "Šis konts jau ir pievienots.",
+      "reauth_successful": "Akreditācijas dati atjaunināti.",
+      "wrong_account": "Šie akreditācijas dati pieder citam kontam."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Social Stats opcijas",
+        "data": {
+          "scan_interval": "Atjaunināšanas intervāls"
+        },
+        "data_description": {
+          "scan_interval": "Cik bieži tiek iegūti skaitītāji. Vismaz 15 minūtes."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Sekotāji"
+      },
+      "subscribers": {
+        "name": "Abonenti"
+      },
+      "following": {
+        "name": "Seko"
+      },
+      "posts": {
+        "name": "Ieraksti"
+      },
+      "views": {
+        "name": "Skatījumi"
+      },
+      "likes": {
+        "name": "Patīk"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Atsvaidzināt",
+      "description": "Iegūst skaitītājus tūlīt. Izsaukums ātrāk nekā 2 minūtes pēc iepriekšējā tiek izlaists.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Konts",
+          "description": "Atsvaidzināmie konti. Visi, ja tukšs."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Nav ielādēts neviens Social Stats konts."
+    },
+    "refresh_failed": {
+      "message": "Atjaunināšana neizdevās: {error}"
+    }
+  }
+}

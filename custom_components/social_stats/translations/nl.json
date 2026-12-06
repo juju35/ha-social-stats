@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Kies het platform van het account dat je wilt volgen. Voeg één item per account toe.",
+        "menu_options": {
+          "youtube": "YouTube-kanaal",
+          "instagram": "Instagram-account",
+          "tiktok": "TikTok-account"
+        }
+      },
+      "youtube": {
+        "title": "YouTube-kanaal",
+        "description": "Maak in Google Cloud een API-sleutel aan met de YouTube Data API v3 ingeschakeld. Elk openbaar kanaal werkt.",
+        "data": {
+          "api_key": "API-sleutel",
+          "channel": "Kanaal"
+        },
+        "data_description": {
+          "channel": "De @handle, de ID (UC…) of de URL."
+        }
+      },
+      "instagram": {
+        "title": "Instagram-account",
+        "description": "Een Business- of Creator-account en een Meta-app met de Instagram API with Instagram Login: plak het toegangstoken van het account. Het wordt automatisch vernieuwd.",
+        "data": {
+          "access_token": "Toegangstoken"
+        }
+      },
+      "tiktok": {
+        "title": "TikTok-account",
+        "description": "Een TikTok-app met Login Kit en de scope user.info.stats: plak de clientsleutel en het clientgeheim, en een vernieuwingstoken van het account. Het wordt automatisch vernieuwd.",
+        "data": {
+          "client_key": "Clientsleutel",
+          "client_secret": "Clientgeheim",
+          "refresh_token": "Vernieuwingstoken"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nieuwe inloggegevens",
+        "description": "De inloggegevens van {account} zijn geweigerd. Voer nieuwe in voor hetzelfde account.",
+        "data": {
+          "api_key": "API-sleutel",
+          "access_token": "Toegangstoken",
+          "client_key": "Clientsleutel",
+          "client_secret": "Clientgeheim",
+          "refresh_token": "Vernieuwingstoken"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "De sleutel of het token is geweigerd, of er ontbreekt een machtiging.",
+      "cannot_connect": "Het platform is niet bereikbaar. Probeer het later opnieuw.",
+      "rate_limited": "Het quotum van het platform is bereikt. Probeer het later opnieuw.",
+      "channel_not_found": "Geen YouTube-kanaal gevonden met deze handle, ID of URL."
+    },
+    "abort": {
+      "already_configured": "Dit account is al toegevoegd.",
+      "reauth_successful": "Inloggegevens bijgewerkt.",
+      "wrong_account": "Deze inloggegevens horen bij een ander account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opties van Social Stats",
+        "data": {
+          "scan_interval": "Update-interval"
+        },
+        "data_description": {
+          "scan_interval": "Hoe vaak de tellers worden opgehaald. Minimaal 15 minuten."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Volgers"
+      },
+      "subscribers": {
+        "name": "Abonnees"
+      },
+      "following": {
+        "name": "Volgend"
+      },
+      "posts": {
+        "name": "Berichten"
+      },
+      "views": {
+        "name": "Weergaven"
+      },
+      "likes": {
+        "name": "Likes"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Vernieuwen",
+      "description": "Haalt de tellers nu op. Een aanroep minder dan 2 minuten na de vorige wordt overgeslagen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "De accounts om te vernieuwen. Allemaal als het leeg is."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Er is geen Social Stats-account geladen."
+    },
+    "refresh_failed": {
+      "message": "Bijwerken mislukt: {error}"
+    }
+  }
+}

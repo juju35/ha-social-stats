@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Alege platforma contului de urmărit. Adaugă câte o intrare pentru fiecare cont.",
+        "menu_options": {
+          "youtube": "Canal YouTube",
+          "instagram": "Cont Instagram",
+          "tiktok": "Cont TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Canal YouTube",
+        "description": "Creează o cheie API în Google Cloud cu YouTube Data API v3 activat. Funcționează orice canal public.",
+        "data": {
+          "api_key": "Cheie API",
+          "channel": "Canal"
+        },
+        "data_description": {
+          "channel": "@identificatorul său, ID-ul (UC…) sau URL-ul său."
+        }
+      },
+      "instagram": {
+        "title": "Cont Instagram",
+        "description": "Un cont Business sau Creator și o aplicație Meta cu Instagram API with Instagram Login: lipește tokenul de acces al contului. Este reînnoit automat.",
+        "data": {
+          "access_token": "Token de acces"
+        }
+      },
+      "tiktok": {
+        "title": "Cont TikTok",
+        "description": "O aplicație TikTok cu Login Kit și scopul user.info.stats: lipește cheia și secretul clientului, plus un token de reîmprospătare al contului. Este reînnoit automat.",
+        "data": {
+          "client_key": "Cheie client",
+          "client_secret": "Secret client",
+          "refresh_token": "Token de reîmprospătare"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Date de autentificare noi",
+        "description": "Datele de autentificare ale {account} au fost respinse. Introdu altele pentru același cont.",
+        "data": {
+          "api_key": "Cheie API",
+          "access_token": "Token de acces",
+          "client_key": "Cheie client",
+          "client_secret": "Secret client",
+          "refresh_token": "Token de reîmprospătare"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Cheia sau tokenul a fost respins ori îi lipsește o permisiune.",
+      "cannot_connect": "Platforma nu poate fi contactată. Încearcă mai târziu.",
+      "rate_limited": "Cota platformei a fost atinsă. Încearcă mai târziu.",
+      "channel_not_found": "Nu s-a găsit niciun canal YouTube cu acest identificator, ID sau URL."
+    },
+    "abort": {
+      "already_configured": "Acest cont este deja adăugat.",
+      "reauth_successful": "Datele de autentificare au fost actualizate.",
+      "wrong_account": "Aceste date de autentificare aparțin altui cont."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opțiuni Social Stats",
+        "data": {
+          "scan_interval": "Interval de actualizare"
+        },
+        "data_description": {
+          "scan_interval": "Cât de des sunt preluate contoarele. Cel puțin 15 minute."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Urmăritori"
+      },
+      "subscribers": {
+        "name": "Abonați"
+      },
+      "following": {
+        "name": "Urmăriri"
+      },
+      "posts": {
+        "name": "Postări"
+      },
+      "views": {
+        "name": "Vizualizări"
+      },
+      "likes": {
+        "name": "Aprecieri"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Reîmprospătează",
+      "description": "Preia contoarele acum. Un apel făcut la mai puțin de 2 minute după cel anterior este ignorat.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Cont",
+          "description": "Conturile de reîmprospătat. Toate dacă este gol."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Niciun cont Social Stats nu este încărcat."
+    },
+    "refresh_failed": {
+      "message": "Actualizarea a eșuat: {error}"
+    }
+  }
+}

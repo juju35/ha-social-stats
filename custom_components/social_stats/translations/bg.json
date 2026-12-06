@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Изберете платформата на профила, който искате да следите. Добавете по един запис за профил.",
+        "menu_options": {
+          "youtube": "Канал в YouTube",
+          "instagram": "Профил в Instagram",
+          "tiktok": "Профил в TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Канал в YouTube",
+        "description": "Създайте ключ за API в Google Cloud с включен YouTube Data API v3. Става всеки публичен канал.",
+        "data": {
+          "api_key": "Ключ за API",
+          "channel": "Канал"
+        },
+        "data_description": {
+          "channel": "Неговият @идентификатор, ID (UC…) или URL адрес."
+        }
+      },
+      "instagram": {
+        "title": "Профил в Instagram",
+        "description": "Профил Business или Creator и приложение на Meta с Instagram API with Instagram Login: поставете токена за достъп на профила. Той се подновява автоматично.",
+        "data": {
+          "access_token": "Токен за достъп"
+        }
+      },
+      "tiktok": {
+        "title": "Профил в TikTok",
+        "description": "Приложение на TikTok с Login Kit и обхват user.info.stats: поставете ключа и тайната на клиента, както и токен за опресняване на профила. Той се подновява автоматично.",
+        "data": {
+          "client_key": "Ключ на клиента",
+          "client_secret": "Тайна на клиента",
+          "refresh_token": "Токен за опресняване"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Нови идентификационни данни",
+        "description": "Идентификационните данни на {account} бяха отхвърлени. Въведете нови за същия профил.",
+        "data": {
+          "api_key": "Ключ за API",
+          "access_token": "Токен за достъп",
+          "client_key": "Ключ на клиента",
+          "client_secret": "Тайна на клиента",
+          "refresh_token": "Токен за опресняване"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ключът или токенът беше отхвърлен или му липсва разрешение.",
+      "cannot_connect": "Платформата е недостъпна. Опитайте по-късно.",
+      "rate_limited": "Квотата на платформата е изчерпана. Опитайте по-късно.",
+      "channel_not_found": "Не е намерен канал в YouTube с този идентификатор, ID или URL адрес."
+    },
+    "abort": {
+      "already_configured": "Този профил вече е добавен.",
+      "reauth_successful": "Идентификационните данни са обновени.",
+      "wrong_account": "Тези идентификационни данни принадлежат на друг профил."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Опции на Social Stats",
+        "data": {
+          "scan_interval": "Интервал на обновяване"
+        },
+        "data_description": {
+          "scan_interval": "Колко често се извличат броячите. Поне 15 минути."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Последователи"
+      },
+      "subscribers": {
+        "name": "Абонати"
+      },
+      "following": {
+        "name": "Следвани"
+      },
+      "posts": {
+        "name": "Публикации"
+      },
+      "views": {
+        "name": "Гледания"
+      },
+      "likes": {
+        "name": "Харесвания"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Опресняване",
+      "description": "Извлича броячите сега. Извикване по-рано от 2 минути след предишното се пропуска.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Профил",
+          "description": "Профилите за опресняване. Всички, ако е празно."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Няма зареден профил на Social Stats."
+    },
+    "refresh_failed": {
+      "message": "Обновяването не бе успешно: {error}"
+    }
+  }
+}

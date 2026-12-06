@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Vyberte platformu účtu, který chcete sledovat. Přidejte jednu položku na účet.",
+        "menu_options": {
+          "youtube": "Kanál YouTube",
+          "instagram": "Účet Instagram",
+          "tiktok": "Účet TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Kanál YouTube",
+        "description": "Vytvořte v Google Cloud klíč API se zapnutým YouTube Data API v3. Funguje jakýkoli veřejný kanál.",
+        "data": {
+          "api_key": "Klíč API",
+          "channel": "Kanál"
+        },
+        "data_description": {
+          "channel": "Jeho @identifikátor, ID (UC…) nebo URL."
+        }
+      },
+      "instagram": {
+        "title": "Účet Instagram",
+        "description": "Účet Business nebo Creator a aplikace Meta s Instagram API with Instagram Login: vložte přístupový token účtu. Obnovuje se automaticky.",
+        "data": {
+          "access_token": "Přístupový token"
+        }
+      },
+      "tiktok": {
+        "title": "Účet TikTok",
+        "description": "Aplikace TikTok s Login Kit a rozsahem user.info.stats: vložte její klíč a tajný klíč klienta a obnovovací token účtu. Obnovuje se automaticky.",
+        "data": {
+          "client_key": "Klíč klienta",
+          "client_secret": "Tajný klíč klienta",
+          "refresh_token": "Obnovovací token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nové přihlašovací údaje",
+        "description": "Přihlašovací údaje {account} byly odmítnuty. Zadejte nové pro stejný účet.",
+        "data": {
+          "api_key": "Klíč API",
+          "access_token": "Přístupový token",
+          "client_key": "Klíč klienta",
+          "client_secret": "Tajný klíč klienta",
+          "refresh_token": "Obnovovací token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Klíč nebo token byl odmítnut nebo mu chybí oprávnění.",
+      "cannot_connect": "Platforma je nedostupná. Zkuste to později.",
+      "rate_limited": "Kvóta platformy je vyčerpána. Zkuste to později.",
+      "channel_not_found": "Nebyl nalezen žádný kanál YouTube s tímto identifikátorem, ID nebo URL."
+    },
+    "abort": {
+      "already_configured": "Tento účet je již přidán.",
+      "reauth_successful": "Přihlašovací údaje byly aktualizovány.",
+      "wrong_account": "Tyto přihlašovací údaje patří jinému účtu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti Social Stats",
+        "data": {
+          "scan_interval": "Interval aktualizace"
+        },
+        "data_description": {
+          "scan_interval": "Jak často se načítají počítadla. Nejméně 15 minut."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Sledující"
+      },
+      "subscribers": {
+        "name": "Odběratelé"
+      },
+      "following": {
+        "name": "Sledovaní"
+      },
+      "posts": {
+        "name": "Příspěvky"
+      },
+      "views": {
+        "name": "Zhlédnutí"
+      },
+      "likes": {
+        "name": "To se mi líbí"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Obnovit",
+      "description": "Načte počítadla nyní. Volání dříve než 2 minuty po předchozím se přeskočí.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Účet",
+          "description": "Účty k obnovení. Všechny, pokud je prázdné."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Není načten žádný účet Social Stats."
+    },
+    "refresh_failed": {
+      "message": "Aktualizace selhala: {error}"
+    }
+  }
+}

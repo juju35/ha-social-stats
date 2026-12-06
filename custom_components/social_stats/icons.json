@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "sensor": {
+      "followers": { "default": "mdi:account-group" },
+      "subscribers": { "default": "mdi:account-group" },
+      "following": { "default": "mdi:account-arrow-right" },
+      "posts": { "default": "mdi:image-multiple" },
+      "views": { "default": "mdi:eye" },
+      "likes": { "default": "mdi:heart" }
+    }
+  },
+  "services": {
+    "refresh": { "service": "mdi:refresh" }
+  }
+}

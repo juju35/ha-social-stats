@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Social Stats",
+        "description": "Izberite platformo računa, ki ga želite spremljati. Dodajte en vnos na račun.",
+        "menu_options": {
+          "youtube": "Kanal YouTube",
+          "instagram": "Račun Instagram",
+          "tiktok": "Račun TikTok"
+        }
+      },
+      "youtube": {
+        "title": "Kanal YouTube",
+        "description": "V Google Cloud ustvarite ključ API z omogočenim YouTube Data API v3. Deluje kateri koli javni kanal.",
+        "data": {
+          "api_key": "Ključ API",
+          "channel": "Kanal"
+        },
+        "data_description": {
+          "channel": "Njegov @identifikator, ID (UC…) ali URL."
+        }
+      },
+      "instagram": {
+        "title": "Račun Instagram",
+        "description": "Račun Business ali Creator in aplikacija Meta z Instagram API with Instagram Login: prilepite dostopni žeton računa. Samodejno se obnavlja.",
+        "data": {
+          "access_token": "Dostopni žeton"
+        }
+      },
+      "tiktok": {
+        "title": "Račun TikTok",
+        "description": "Aplikacija TikTok z Login Kit in obsegom user.info.stats: prilepite njen ključ in skrivnost odjemalca ter žeton za osvežitev računa. Samodejno se obnavlja.",
+        "data": {
+          "client_key": "Ključ odjemalca",
+          "client_secret": "Skrivnost odjemalca",
+          "refresh_token": "Žeton za osvežitev"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nove poverilnice",
+        "description": "Poverilnice za {account} so bile zavrnjene. Vnesite nove za isti račun.",
+        "data": {
+          "api_key": "Ključ API",
+          "access_token": "Dostopni žeton",
+          "client_key": "Ključ odjemalca",
+          "client_secret": "Skrivnost odjemalca",
+          "refresh_token": "Žeton za osvežitev"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ključ ali žeton je bil zavrnjen ali mu manjka dovoljenje.",
+      "cannot_connect": "Platforma ni dosegljiva. Poskusite pozneje.",
+      "rate_limited": "Kvota platforme je dosežena. Poskusite pozneje.",
+      "channel_not_found": "Ni bilo najdenega kanala YouTube s tem identifikatorjem, ID-jem ali URL-jem."
+    },
+    "abort": {
+      "already_configured": "Ta račun je že dodan.",
+      "reauth_successful": "Poverilnice so posodobljene.",
+      "wrong_account": "Te poverilnice pripadajo drugemu računu."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti Social Stats",
+        "data": {
+          "scan_interval": "Interval posodabljanja"
+        },
+        "data_description": {
+          "scan_interval": "Kako pogosto se pridobijo števci. Najmanj 15 minut."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "followers": {
+        "name": "Sledilci"
+      },
+      "subscribers": {
+        "name": "Naročniki"
+      },
+      "following": {
+        "name": "Sledi"
+      },
+      "posts": {
+        "name": "Objave"
+      },
+      "views": {
+        "name": "Ogledi"
+      },
+      "likes": {
+        "name": "Všečki"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Osveži",
+      "description": "Takoj pridobi števce. Klic manj kot 2 minuti po prejšnjem se preskoči.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Račun",
+          "description": "Računi za osvežitev. Vsi, če je prazno."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_account": {
+      "message": "Noben račun Social Stats ni naložen."
+    },
+    "refresh_failed": {
+      "message": "Posodobitev ni uspela: {error}"
+    }
+  }
+}
