@@ -32,6 +32,20 @@ export var SOCIAL_PLATFORMS = {
   },
 };
 
+// A text's whole width (px, fractional), cut or not: its text measured by a range, which neither the ellipsis nor the
+// box clips — scrollWidth and clientWidth are whole pixels, so a text cut by less than one went unseen.
+export function socialTextWidth(el) {
+  var w = 0;
+  try {
+    var range = el.ownerDocument.createRange();
+    range.selectNodeContents(el);
+    w = range.getBoundingClientRect().width;
+  } catch {
+    // No range (an old engine): the box's measures below.
+  }
+  return Math.max(w, el.scrollWidth > el.clientWidth ? el.scrollWidth : el.getBoundingClientRect().width);
+}
+
 export function socialPlatform(key) {
   return SOCIAL_PLATFORMS[key] || SOCIAL_PLATFORMS.other;
 }

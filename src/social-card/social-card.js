@@ -23,6 +23,7 @@ import {
   socialSafeUrl,
   socialSigned,
   socialT,
+  socialTextWidth,
   socialWatchOutside,
 } from "./helpers.js";
 import { SOCIAL_HISTORY_TTL, socialBestDay, socialEta, socialFetchHistory, socialPath, socialPeriodStats, socialStatus } from "./history.js";
@@ -351,7 +352,7 @@ export class SocialCard extends HTMLElement {
       var name = titles?.querySelector('.name');
       if (!titles || !name || !titles.classList) return;
       titles.classList.remove('below');
-      if (name.scrollWidth > name.clientWidth + 1) titles.classList.add('below');
+      if (socialTextWidth(name) > name.getBoundingClientRect().width + 0.05) titles.classList.add('below');
     });
   }
 
