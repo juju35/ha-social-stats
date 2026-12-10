@@ -637,7 +637,8 @@ export class SocialCard extends HTMLElement {
       '.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--divider-color, rgba(127,127,127,.25)); }',
       '.seg-b { all: unset; cursor: pointer; font-size: 11.5px; line-height: 18px; padding: 1px 9px; border-radius: 999px; color: var(--secondary-text-color); }',
       '.seg-b:hover { color: var(--primary-text-color); }',
-      '.seg-b[aria-selected="true"] { color: color-mix(in srgb, var(--primary-color) 55%, var(--primary-text-color)); background: color-mix(in srgb, var(--primary-color) 16%, transparent); }',
+      // The period picked: an accent outline on a see-through face (ha-* charter: no filled button).
+      '.seg-b[aria-selected="true"] { color: color-mix(in srgb, var(--primary-color) 40%, var(--primary-text-color)); background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary-color) 60%, transparent); }',
       '.tiles { display: flex; flex-direction: column; gap: 6px; }',
       // The tiles of the cards: neutral background, tinted round icon with its state badge, the name in bold and a
       // coloured state line, a 10 px radius.
@@ -685,9 +686,13 @@ export class SocialCard extends HTMLElement {
       '.cell { border-radius: 10px; padding: 7px 8px; background: var(--secondary-background-color, rgba(127,127,127,.1)); min-width: 0; }',
       '.cell .k { font-size: 10.5px; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
       '.cell .v { font-size: 12.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
-      '.open { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; text-decoration: none;' +
-        ' color: color-mix(in srgb, var(--primary-color) 55%, var(--primary-text-color)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary-color) 40%, transparent); --mdc-icon-size: 15px; }',
-      '.open:hover { background: color-mix(in srgb, var(--primary-color) 10%, transparent); }',
+      // The popup's main action (ha-* charter): an accent outline on a see-through face, the icon in the accent color;
+      // the padding is 1 px less for the border, so the button keeps its size.
+      '.open { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 11px; box-sizing: border-box; border-radius: 18px; font-size: 13px; font-weight: 500;' +
+        ' text-decoration: none; background: transparent; border: 1px solid color-mix(in srgb, var(--primary-color) 60%, transparent);' +
+        ' color: color-mix(in srgb, var(--primary-color) 40%, var(--primary-text-color)); --mdc-icon-size: 15px; }',
+      '.open ha-icon { color: var(--primary-color); }',
+      '.open:hover { background: color-mix(in srgb, var(--primary-color) 8%, transparent); border-color: color-mix(in srgb, var(--primary-color) 40%, transparent); }',
       // ── Mini card: a 240 px preferred width, the banner alone until its detail button unfolds the full card.
       ':host([mini])::before { grid-template-columns: minmax(0, 240px); }',
       'ha-card.mini { padding: 0; }',

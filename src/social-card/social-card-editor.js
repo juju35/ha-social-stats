@@ -75,14 +75,17 @@ export class SocialCardEditor extends HTMLElement {
       this.appendChild(this._form);
     }
     var mini = String(this._config.type || '').endsWith('social-mini-card');
-    // The labels follow the language picked in the editor: rebuilt only when it changes.
+    // The labels follow the language picked in the editor. The schema carries translated option labels: it is set
+    // again when they change too, e.g. once the language's translations have loaded after a first render in
+    // English, with a new label function so that the field names are translated again as well.
     var lang = socialLang(this._hass, this._config);
-    if (lang !== this._lang || mini !== this._mini) {
-      this._lang = lang;
-      this._mini = mini;
-      var t = SocialI18n[lang];
-      this._form.schema = socialEditorSchema(t, mini);
+    var t = SocialI18n[lang];
+    var schema = socialEditorSchema(t, mini);
+    var schemaKey = JSON.stringify([lang, mini, schema]);
+    if (schemaKey !== this._schemaKey) {
+      this._schemaKey = schemaKey;
       this._form.computeLabel = (field) => t.editor[field.name] || field.name;
+      this._form.schema = schema;
     }
     this._form.hass = this._hass;
     // Show the defaults as set, so the toggles match what the card does.
