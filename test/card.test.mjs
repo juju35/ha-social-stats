@@ -314,3 +314,47 @@ test("the tiles name their network for screen readers", () => {
   );
   assert.match(html, /aria-label="YouTube · Lab, 12,340"/);
 });
+
+test("visual editor: schema and labels set again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...x.SocialI18n.fr.editor };
+  for (const k of Object.keys(fr)) x.SocialI18n.fr.editor[k] = x.SocialI18n.en.editor[k];
+  try {
+    const ed = new x.defined["social-card-editor"]();
+    ed.appendChild = () => {};
+    ed._form = { addEventListener() {} };
+    ed._hass = { language: "en", locale: { language: "en" }, states: {} };
+    const config = { type: "custom:social-card", language: "fr" };
+    ed.setConfig(config);
+    const form = ed._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    const field = Object.keys(fr).find((k) => fr[k] !== x.SocialI18n.en.editor[k]);
+    assert.equal(label({ name: field }), x.SocialI18n.en.editor[field]);
+    Object.assign(x.SocialI18n.fr.editor, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: field }), fr[field]);
+    const kept = form.schema;
+    ed.setConfig(config);
+    assert.equal(form.schema, kept, "set again only when it changes");
+    assert.ok(schema);
+  } finally {
+    Object.assign(x.SocialI18n.fr.editor, fr);
+  }
+});
+
+test("charter: no filled button — outlines on a see-through face, the frosted banner buttons kept", () => {
+  const css = x.SocialCard._styles();
+  for (const [, sel, body] of css.matchAll(/([^{}]*(?:button|\.hbtn|\.detail|\.seg-b|\.open)[^{}]*)\{([^}]*)\}/g)) {
+    if (/:hover|:focus/.test(sel)) continue;
+    const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+    if (!bg) continue;
+    // The round buttons on the illustrated banner keep their frosted face.
+    if (/\.hero/.test(sel) && /^(rgba\(255,\s*255,\s*255,\s*\.\d+\)|none)$/.test(bg[1].trim())) continue;
+    assert.equal(bg[1].trim(), "transparent", `${sel.trim()} is filled: ${bg[1]}`);
+  }
+  assert.match(css, /\.open \{[^}]*border-radius: 18px;[^}]*font-size: 13px; font-weight: 500;[^}]*border: 1px solid color-mix\(in srgb, var\(--primary-color\) 60%, transparent\)/);
+  assert.match(css, /\.seg-b\[aria-selected="true"\] \{[^}]*background: transparent; box-shadow: inset 0 0 0 1px color-mix\(in srgb, var\(--primary-color\) 60%/);
+  assert.match(css, /\.tile \{[^}]*border-radius: 10px/);
+});
