@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 - 2026-12-13
+
+### Features
+- The card header icon is now `mdi:account-multiple-plus`, the pictogram of the new integration icon (was `mdi:account-group`).
+
 ## 1.1.0 - 2026-12-13
 
 ### Features
