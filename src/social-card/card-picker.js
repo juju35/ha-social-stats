@@ -66,4 +66,4 @@ export function pickerDefine(tag, Card, options) {
   return customElements.define(tag, lazy, options);
 }
 
-export var SOCIAL_CARD_VERSION = '1.2.0';
+export var SOCIAL_CARD_VERSION = '1.2.1';

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 - 2026-12-13
+
+### Fixes
+- The card takes the colour of the new integration icon's family (`#ea5f9f`, was `#c2185b`): its header pastille and accent match the icon and the project's tile on the showcase site.
+
 ## 1.2.0 - 2026-12-13
 
 ### Features
