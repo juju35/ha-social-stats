@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Compte Instagram",
-        "description": "Un compte Business ou Creator et une app Meta avec l'Instagram API with Instagram Login : collez le jeton d'accès du compte. Il est renouvelé automatiquement.",
+        "description": "Un compte Professionnel ou Créateur et une app Meta avec l'API Instagram — connexion Instagram (un jeton IG…, renouvelé automatiquement) ou connexion Facebook, la valeur par défaut des nouvelles apps (un jeton EAA…, de préférence celui d'un utilisateur système qui n'expire jamais).",
         "data": {
           "access_token": "Jeton d'accès"
+        }
+      },
+      "instagram_account": {
+        "title": "Compte Instagram",
+        "description": "Ce jeton donne accès à plusieurs comptes Instagram : choisissez celui à suivre.",
+        "data": {
+          "instagram_id": "Compte"
         }
       },
       "tiktok": {
@@ -53,7 +60,8 @@
       "invalid_auth": "La clé ou le jeton a été refusé, ou il lui manque une autorisation.",
       "cannot_connect": "Impossible de joindre la plateforme. Réessayez plus tard.",
       "rate_limited": "Le quota de la plateforme est atteint. Réessayez plus tard.",
-      "channel_not_found": "Aucune chaîne YouTube trouvée avec cet identifiant, cet ID ou cette URL."
+      "channel_not_found": "Aucune chaîne YouTube trouvée avec cet identifiant, cet ID ou cette URL.",
+      "no_instagram_account": "Aucun compte professionnel Instagram n'est lié aux Pages de ce jeton (ou pas ce compte)."
     },
     "abort": {
       "already_configured": "Ce compte est déjà ajouté.",

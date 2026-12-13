@@ -30,6 +30,11 @@ INSTAGRAM_VERSION = "v23.0"
 INSTAGRAM_ME = f"{INSTAGRAM_BASE}/{INSTAGRAM_VERSION}/me"
 INSTAGRAM_REFRESH = f"{INSTAGRAM_BASE}/refresh_access_token"
 INSTAGRAM_FIELDS = "user_id,username,name,profile_picture_url,followers_count,follows_count,media_count"
+# Instagram API with Facebook Login (Meta's "Unified Login"): a Facebook user or system user token (EAA…) on the
+# Facebook Graph API, which reaches the Instagram professional accounts linked to the Pages it manages.
+FACEBOOK_GRAPH = f"https://graph.facebook.com/{INSTAGRAM_VERSION}"
+FACEBOOK_IG_FIELDS = "id,username,name,profile_picture_url,followers_count,follows_count,media_count"
+FACEBOOK_PAGES = f"{FACEBOOK_GRAPH}/me/accounts"
 TIKTOK_TOKEN = "https://open.tiktokapis.com/v2/oauth/token/"
 TIKTOK_USER = "https://open.tiktokapis.com/v2/user/info/"
 TIKTOK_FIELDS = "open_id,avatar_url,display_name,follower_count,following_count,likes_count,video_count"
@@ -58,6 +63,10 @@ class SocialRateLimitError(SocialError):
 
 class SocialNotFoundError(SocialError):
     """The account (YouTube channel) does not exist."""
+
+
+class InstagramAccountNotFoundError(SocialNotFoundError):
+    """A Facebook Login token reaches no Instagram account (or not the one asked for)."""
 
 
 def account(platform: str, account_id: Any, **values: Any) -> dict[str, Any]:
@@ -188,33 +197,86 @@ def _instagram_error(status: int, data: Any) -> SocialError:
     return SocialError(message)
 
 
-class InstagramApi:
-    """Instagram API with Instagram Login: the counts of a Business or Creator account, with its long-lived token."""
+def is_facebook_token(token: str) -> bool:
+    """A token of the Instagram API with Facebook Login (EAA…), not of the Instagram API with Instagram Login (IG…)."""
+    return token.startswith("EAA")
 
-    def __init__(self, session: aiohttp.ClientSession, token: str) -> None:
+
+def _instagram_account(data: dict[str, Any], account_id: Any) -> dict[str, Any]:
+    username = data.get("username")
+    return account(
+        PLATFORM_INSTAGRAM,
+        account_id,
+        username=f"@{username}" if username else None,
+        name=data.get("name") or username,
+        url=f"https://www.instagram.com/{username}/" if username else None,
+        avatar=data.get("profile_picture_url"),
+        **{
+            STAT_FOLLOWERS: _int(data.get("followers_count")),
+            STAT_FOLLOWING: _int(data.get("follows_count")),
+            STAT_POSTS: _int(data.get("media_count")),
+        },
+    )
+
+
+class InstagramApi:
+    """The counts of an Instagram Business or Creator account, with either login of the Instagram API:
+    Instagram Login (a long-lived IG… token on graph.instagram.com, refreshed by the coordinator), or Facebook Login
+    (an EAA… user or system user token on graph.facebook.com, the account then named by its id, ``user_id``)."""
+
+    def __init__(self, session: aiohttp.ClientSession, token: str, user_id: str | None = None) -> None:
         self._session = session
         self.token = token
+        self.user_id = user_id
+
+    @property
+    def facebook(self) -> bool:
+        return is_facebook_token(self.token)
+
+    @property
+    def _bearer(self) -> dict[str, str]:
+        # The Facebook Graph API takes the token in a header: it stays out of the URL.
+        return {"Authorization": f"Bearer {self.token}"}
 
     async def get_account(self) -> dict[str, Any]:
+        if self.facebook:
+            if not self.user_id:
+                raise InstagramAccountNotFoundError("No Instagram account chosen for this token")
+            status, data = await _json(
+                self._session,
+                "GET",
+                f"{FACEBOOK_GRAPH}/{self.user_id}",
+                params={"fields": FACEBOOK_IG_FIELDS},
+                headers=self._bearer,
+            )
+            if status != 200 or not isinstance(data, dict) or "error" in data:
+                raise _instagram_error(status, data)
+            return _instagram_account(data, data.get("id"))
         status, data = await _json(
             self._session, "GET", INSTAGRAM_ME, params={"fields": INSTAGRAM_FIELDS, "access_token": self.token}
         )
         if status != 200 or not isinstance(data, dict) or "error" in data:
             raise _instagram_error(status, data)
-        username = data.get("username")
-        return account(
-            PLATFORM_INSTAGRAM,
-            data.get("user_id") or data.get("id"),
-            username=f"@{username}" if username else None,
-            name=data.get("name") or username,
-            url=f"https://www.instagram.com/{username}/" if username else None,
-            avatar=data.get("profile_picture_url"),
-            **{
-                STAT_FOLLOWERS: _int(data.get("followers_count")),
-                STAT_FOLLOWING: _int(data.get("follows_count")),
-                STAT_POSTS: _int(data.get("media_count")),
-            },
+        return _instagram_account(data, data.get("user_id") or data.get("id"))
+
+    async def linked_accounts(self) -> list[dict[str, Any]]:
+        """Facebook Login: the Instagram professional accounts linked to the Pages the token manages (a system user's
+        token: the Pages assigned to it in the business portfolio), with their counts."""
+        status, data = await _json(
+            self._session,
+            "GET",
+            FACEBOOK_PAGES,
+            params={"fields": f"instagram_business_account{{{FACEBOOK_IG_FIELDS}}}", "limit": "100"},
+            headers=self._bearer,
         )
+        if status != 200 or not isinstance(data, dict) or "error" in data:
+            raise _instagram_error(status, data)
+        found: dict[str, dict[str, Any]] = {}
+        for page in data.get("data") or []:
+            ig = page.get("instagram_business_account") if isinstance(page, dict) else None
+            if isinstance(ig, dict) and ig.get("id"):
+                found.setdefault(str(ig["id"]), _instagram_account(ig, ig["id"]))
+        return list(found.values())
 
     async def refresh_token(self) -> tuple[str, int]:
         """A new long-lived token (60 days) and its lifetime in seconds. The token must be at least 24 hours old."""

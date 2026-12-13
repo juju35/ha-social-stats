@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - 2026-12-13
+
+### Features
+- Instagram: the **Instagram API with Facebook Login** (Meta's Unified Login, the default of new apps attached to a business portfolio) is supported besides Instagram Login — paste its `EAA…` token (best a system user's token that never expires): the Instagram accounts linked to its Pages are found on graph.facebook.com, picked from a list when there are several, and read with the token in a header, never in the URL; it is not refreshed. Reauthentication moves an existing entry from one login to the other, for the same account (#10).
+
 ## 1.2.1 - 2026-12-13
 
 ### Fixes

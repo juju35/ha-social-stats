@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Account Instagram",
-        "description": "Un account Business o Creator e un'app Meta con la Instagram API with Instagram Login: incolla il token di accesso dell'account. Viene rinnovato automaticamente.",
+        "description": "Un account Business o Creator e un'app Meta con l'API di Instagram — accesso con Instagram (un token IG…, rinnovato automaticamente) o con Facebook, il predefinito delle nuove app (un token EAA…, meglio quello di un utente di sistema che non scade mai).",
         "data": {
           "access_token": "Token di accesso"
+        }
+      },
+      "instagram_account": {
+        "title": "Account Instagram",
+        "description": "Questo token raggiunge più account Instagram: scegli quello da seguire.",
+        "data": {
+          "instagram_id": "Account"
         }
       },
       "tiktok": {
@@ -53,7 +60,8 @@
       "invalid_auth": "La chiave o il token è stato rifiutato oppure manca un'autorizzazione.",
       "cannot_connect": "Impossibile raggiungere la piattaforma. Riprova più tardi.",
       "rate_limited": "La quota della piattaforma è esaurita. Riprova più tardi.",
-      "channel_not_found": "Nessun canale YouTube trovato con questo handle, ID o URL."
+      "channel_not_found": "Nessun canale YouTube trovato con questo handle, ID o URL.",
+      "no_instagram_account": "Nessun account professionale Instagram è collegato alle Pagine di questo token (o non questo account)."
     },
     "abort": {
       "already_configured": "Questo account è già stato aggiunto.",

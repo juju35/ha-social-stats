@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Instagram nalog",
-        "description": "Business ili Creator nalog i Meta aplikacija sa Instagram API i prijavom Instagram Login: nalepite pristupni token naloga. Automatski se obnavlja.",
+        "description": "Poslovni ili kreatorski nalog i Meta aplikacija sa Instagram API — prijava preko Instagram-a (IG… token, obnavlja se automatski) ili preko Facebook-a, podrazumevana kod novih aplikacija (EAA… token, najbolje token sistemskog korisnika koji nikada ne ističe).",
         "data": {
           "access_token": "Pristupni token"
+        }
+      },
+      "instagram_account": {
+        "title": "Instagram nalog",
+        "description": "Ovaj token pristupa više Instagram naloga: izaberite onaj koji pratite.",
+        "data": {
+          "instagram_id": "Nalog"
         }
       },
       "tiktok": {
@@ -53,7 +60,8 @@
       "invalid_auth": "Ključ ili token je odbijen ili mu nedostaje dozvola.",
       "cannot_connect": "Platforma nije dostupna. Pokušajte kasnije.",
       "rate_limited": "Kvota platforme je dostignuta. Pokušajte kasnije.",
-      "channel_not_found": "Nije pronađen YouTube kanal sa ovom oznakom, ID ili adresom."
+      "channel_not_found": "Nije pronađen YouTube kanal sa ovom oznakom, ID ili adresom.",
+      "no_instagram_account": "Nijedan profesionalni Instagram nalog nije povezan sa stranicama ovog tokena (ili nije ovaj nalog)."
     },
     "abort": {
       "already_configured": "Ovaj nalog je već dodat.",

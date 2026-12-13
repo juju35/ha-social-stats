@@ -16,7 +16,9 @@ CONF_PLATFORM: Final = "platform"
 # YouTube: an API key of the YouTube Data API v3 and a channel (its UC… id, its @handle or its URL).
 CONF_CHANNEL: Final = "channel"
 CONF_CHANNEL_ID: Final = "channel_id"
-# Instagram: a long-lived token of the Instagram API with Instagram Login (Business or Creator account).
+# Instagram: a long-lived token of the Instagram API with Instagram Login (Business or Creator account), or a token of
+# the Instagram API with Facebook Login (EAA…) and the id of the Instagram account it reads.
+CONF_INSTAGRAM_ID: Final = "instagram_id"
 # TikTok: the app's client key and secret, and a refresh token of the account (scope user.info.stats).
 CONF_TOKEN_EXPIRES_AT: Final = "token_expires_at"
 CONF_TOKEN_REFRESHED_AT: Final = "token_refreshed_at"
