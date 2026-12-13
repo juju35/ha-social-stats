@@ -54,6 +54,17 @@
           "client_secret": "Μυστικό πελάτη",
           "refresh_token": "Διακριτικό ανανέωσης"
         }
+      },
+      "reconfigure": {
+        "title": "Αλλαγή διαπιστευτηρίων",
+        "description": "Εισαγάγετε νέο κλειδί ή νέα tokens για {account} — για το Instagram, token σύνδεσης με Instagram (IG…) ή με Facebook (EAA…). Πρέπει να είναι ο ίδιος λογαριασμός.",
+        "data": {
+          "api_key": "Κλειδί API",
+          "access_token": "Διακριτικό πρόσβασης",
+          "client_key": "Κλειδί πελάτη",
+          "client_secret": "Μυστικό πελάτη",
+          "refresh_token": "Διακριτικό ανανέωσης"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Αυτός ο λογαριασμός έχει ήδη προστεθεί.",
       "reauth_successful": "Τα διαπιστευτήρια ενημερώθηκαν.",
-      "wrong_account": "Αυτά τα διαπιστευτήρια ανήκουν σε άλλον λογαριασμό."
+      "wrong_account": "Αυτά τα διαπιστευτήρια ανήκουν σε άλλον λογαριασμό.",
+      "reconfigure_successful": "Τα διαπιστευτήρια ενημερώθηκαν."
     }
   },
   "options": {

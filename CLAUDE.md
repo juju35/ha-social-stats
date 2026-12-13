@@ -66,7 +66,7 @@ This is a **standalone integration** (its own integration, with its own cards) �
 
 ## Platforms and credentials
 - YouTube: YouTube Data API v3 with an API key (public statistics, 1 quota unit per update). Subscriber counts are rounded by YouTube.
-- Instagram: Instagram API with Instagram Login, a long-lived `IG…` token refreshed daily by the coordinator (it must be 24 h old to refresh); or Instagram API with Facebook Login (`EAA…`, a system user token), read on graph.facebook.com with the token in an `Authorization: Bearer` header, the account named by `instagram_id` (picked among the Pages' linked accounts in the config flow), never refreshed.
+- Instagram: Instagram API with Instagram Login, a long-lived `IG…` token refreshed daily by the coordinator (it must be 24 h old to refresh); or Instagram API with Facebook Login (`EAA…`, a system user token), read on graph.facebook.com with the token in an `Authorization: Bearer` header, the account named by `instagram_id` (picked among the Pages' linked accounts in the config flow, read page by page with the `after` cursor), never refreshed. New credentials: reauth when rejected, or the `reconfigure` step at any time (same account required).
 - TikTok: Display API, `user.info.stats` scope; the coordinator renews the 24 h access token from the refresh token and saves a rotated refresh token.
 - Renewed tokens are written to the entry's `data`; the update listener reloads the entry only when the **options** change.
 - Never log, return in diagnostics, or put in a URL a key, token or secret (diagnostics redact them).

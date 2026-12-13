@@ -54,6 +54,17 @@
           "client_secret": "Tajomstvo klienta",
           "refresh_token": "Obnovovací token"
         }
+      },
+      "reconfigure": {
+        "title": "Zmeniť prihlasovacie údaje",
+        "description": "Zadajte nový kľúč alebo nové tokeny pre {account} — pre Instagram token prihlásenia cez Instagram (IG…) alebo cez Facebook (EAA…). Musí ísť o ten istý účet.",
+        "data": {
+          "api_key": "Kľúč API",
+          "access_token": "Prístupový token",
+          "client_key": "Kľúč klienta",
+          "client_secret": "Tajomstvo klienta",
+          "refresh_token": "Obnovovací token"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Tento účet je už pridaný.",
       "reauth_successful": "Prihlasovacie údaje boli aktualizované.",
-      "wrong_account": "Tieto prihlasovacie údaje patria inému účtu."
+      "wrong_account": "Tieto prihlasovacie údaje patria inému účtu.",
+      "reconfigure_successful": "Prihlasovacie údaje boli aktualizované."
     }
   },
   "options": {

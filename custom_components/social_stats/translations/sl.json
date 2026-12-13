@@ -54,6 +54,17 @@
           "client_secret": "Skrivnost odjemalca",
           "refresh_token": "Žeton za osvežitev"
         }
+      },
+      "reconfigure": {
+        "title": "Spremeni poverilnice",
+        "description": "Vnesite nov ključ ali nove žetone za {account} — za Instagram žeton prijave z Instagramom (IG…) ali s Facebookom (EAA…). Biti mora isti račun.",
+        "data": {
+          "api_key": "Ključ API",
+          "access_token": "Dostopni žeton",
+          "client_key": "Ključ odjemalca",
+          "client_secret": "Skrivnost odjemalca",
+          "refresh_token": "Žeton za osvežitev"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Ta račun je že dodan.",
       "reauth_successful": "Poverilnice so posodobljene.",
-      "wrong_account": "Te poverilnice pripadajo drugemu računu."
+      "wrong_account": "Te poverilnice pripadajo drugemu računu.",
+      "reconfigure_successful": "Poverilnice so posodobljene."
     }
   },
   "options": {

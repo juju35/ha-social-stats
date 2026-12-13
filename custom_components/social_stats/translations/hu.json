@@ -54,6 +54,17 @@
           "client_secret": "Kliens titok",
           "refresh_token": "Frissítési token"
         }
+      },
+      "reconfigure": {
+        "title": "Hitelesítő adatok módosítása",
+        "description": "Adj meg új kulcsot vagy új tokeneket ehhez: {account} — Instagramhoz Instagram-bejelentkezéses (IG…) vagy Facebook-bejelentkezéses (EAA…) tokent. Ugyanannak a fióknak kell lennie.",
+        "data": {
+          "api_key": "API-kulcs",
+          "access_token": "Hozzáférési token",
+          "client_key": "Kliens kulcs",
+          "client_secret": "Kliens titok",
+          "refresh_token": "Frissítési token"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Ez a fiók már hozzá van adva.",
       "reauth_successful": "A hitelesítő adatok frissítve.",
-      "wrong_account": "Ezek a hitelesítő adatok egy másik fiókhoz tartoznak."
+      "wrong_account": "Ezek a hitelesítő adatok egy másik fiókhoz tartoznak.",
+      "reconfigure_successful": "Hitelesítő adatok frissítve."
     }
   },
   "options": {

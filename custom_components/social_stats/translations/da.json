@@ -54,6 +54,17 @@
           "client_secret": "Klienthemmelighed",
           "refresh_token": "Opdateringstoken"
         }
+      },
+      "reconfigure": {
+        "title": "Skift loginoplysninger",
+        "description": "Angiv en ny nøgle eller nye tokens for {account} — for Instagram et token fra login med Instagram (IG…) eller med Facebook (EAA…). Det skal være den samme konto.",
+        "data": {
+          "api_key": "API-nøgle",
+          "access_token": "Adgangstoken",
+          "client_key": "Klientnøgle",
+          "client_secret": "Klienthemmelighed",
+          "refresh_token": "Opdateringstoken"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Denne konto er allerede tilføjet.",
       "reauth_successful": "Loginoplysninger opdateret.",
-      "wrong_account": "Disse loginoplysninger tilhører en anden konto."
+      "wrong_account": "Disse loginoplysninger tilhører en anden konto.",
+      "reconfigure_successful": "Loginoplysninger opdateret."
     }
   },
   "options": {

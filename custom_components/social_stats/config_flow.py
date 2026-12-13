@@ -7,9 +7,10 @@ from datetime import timedelta
 from typing import Any
 
 import voluptuous as vol
-from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.config_entries import SOURCE_USER, ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_ACCESS_TOKEN, CONF_API_KEY
 from homeassistant.core import callback
+from homeassistant.data_entry_flow import AbortFlow
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
     NumberSelector,
@@ -137,6 +138,13 @@ class SocialStatsConfigFlow(ConfigFlow, domain=DOMAIN):
                 wanted = values.get(CONF_INSTAGRAM_ID)
                 if wanted:
                     accounts = [a for a in accounts if a["account_id"] == str(wanted)]
+                elif self.source == SOURCE_USER:
+                    # Adding: the accounts already added are not offered again (one left is taken directly).
+                    added = self._async_current_ids(include_ignore=False)
+                    fresh = [a for a in accounts if _unique_id(platform, a["account_id"]) not in added]
+                    if not fresh and accounts:
+                        raise AbortFlow("already_configured")
+                    accounts = fresh
                 if not accounts:
                     raise InstagramAccountNotFoundError("No Instagram account linked to this token")
                 if len(accounts) > 1:
@@ -219,8 +227,16 @@ class SocialStatsConfigFlow(ConfigFlow, domain=DOMAIN):
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """A new key or new tokens for the same account."""
-        entry = self._get_reauth_entry()
+        """A new key or new tokens for the same account, once the platform rejected the old ones."""
+        return await self._new_credentials(self._get_reauth_entry(), "reauth_confirm", user_input)
+
+    async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """A new key or new tokens for the same account at any time, e.g. from Instagram Login to Facebook Login."""
+        return await self._new_credentials(self._get_reconfigure_entry(), "reconfigure", user_input)
+
+    async def _new_credentials(
+        self, entry: ConfigEntry, step_id: str, user_input: dict[str, Any] | None
+    ) -> ConfigFlowResult:
         platform = entry.data[CONF_PLATFORM]
         schema = {
             PLATFORM_YOUTUBE: YOUTUBE_REAUTH_SCHEMA,
@@ -230,8 +246,8 @@ class SocialStatsConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             values = {**entry.data, **_strip(user_input)}
-            if platform == PLATFORM_INSTAGRAM and not values.get(CONF_INSTAGRAM_ID):
-                # From Instagram Login to Facebook Login: the same account, named by the entry's unique id.
+            if platform == PLATFORM_INSTAGRAM:
+                # Facebook Login reads the entry's account, named by its unique id, also when it had Instagram Login.
                 values[CONF_INSTAGRAM_ID] = str(entry.unique_id).removeprefix(f"{PLATFORM_INSTAGRAM}_")
             try:
                 account, data = await self._check(platform, values)
@@ -243,7 +259,7 @@ class SocialStatsConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_update_reload_and_abort(entry, data=data)
         suggested = {CONF_CLIENT_KEY: entry.data.get(CONF_CLIENT_KEY)} if platform == PLATFORM_TIKTOK else {}
         return self.async_show_form(
-            step_id="reauth_confirm",
+            step_id=step_id,
             data_schema=self.add_suggested_values_to_schema(schema, suggested),
             errors=errors,
             description_placeholders={"account": entry.title},

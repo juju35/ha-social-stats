@@ -10,6 +10,7 @@ _.async_step_youtube  # unused method (custom_components/social_stats/config_flo
 _.async_step_instagram  # unused method (custom_components/social_stats/config_flow.py:153)
 _.async_step_tiktok  # unused method (custom_components/social_stats/config_flow.py:156)
 _.async_step_reauth  # unused method (custom_components/social_stats/config_flow.py:159)
+_.async_step_reconfigure  # unused method (custom_components/social_stats/config_flow.py:233)
 entry_data  # unused variable (custom_components/social_stats/config_flow.py:159)
 _.async_get_options_flow  # unused method (custom_components/social_stats/config_flow.py:190)
 _.async_step_init  # unused method (custom_components/social_stats/config_flow.py:199)

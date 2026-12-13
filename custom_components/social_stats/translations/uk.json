@@ -54,6 +54,17 @@
           "client_secret": "Секрет клієнта",
           "refresh_token": "Токен оновлення"
         }
+      },
+      "reconfigure": {
+        "title": "Змінити облікові дані",
+        "description": "Введіть новий ключ або нові токени для {account} — для Instagram токен входу через Instagram (IG…) або через Facebook (EAA…). Це має бути той самий акаунт.",
+        "data": {
+          "api_key": "Ключ API",
+          "access_token": "Токен доступу",
+          "client_key": "Ключ клієнта",
+          "client_secret": "Секрет клієнта",
+          "refresh_token": "Токен оновлення"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Цей обліковий запис уже додано.",
       "reauth_successful": "Облікові дані оновлено.",
-      "wrong_account": "Ці облікові дані належать іншому обліковому запису."
+      "wrong_account": "Ці облікові дані належать іншому обліковому запису.",
+      "reconfigure_successful": "Облікові дані оновлено."
     }
   },
   "options": {

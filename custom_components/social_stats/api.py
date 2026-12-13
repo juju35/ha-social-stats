@@ -35,6 +35,8 @@ INSTAGRAM_FIELDS = "user_id,username,name,profile_picture_url,followers_count,fo
 FACEBOOK_GRAPH = f"https://graph.facebook.com/{INSTAGRAM_VERSION}"
 FACEBOOK_IG_FIELDS = "id,username,name,profile_picture_url,followers_count,follows_count,media_count"
 FACEBOOK_PAGES = f"{FACEBOOK_GRAPH}/me/accounts"
+# Pages of 100 Facebook Pages read at most, when looking for the linked Instagram accounts.
+FACEBOOK_MAX_PAGES = 20
 TIKTOK_TOKEN = "https://open.tiktokapis.com/v2/oauth/token/"
 TIKTOK_USER = "https://open.tiktokapis.com/v2/user/info/"
 TIKTOK_FIELDS = "open_id,avatar_url,display_name,follower_count,following_count,likes_count,video_count"
@@ -192,6 +194,10 @@ def _instagram_error(status: int, data: Any) -> SocialError:
     code = error.get("code")
     if code in (4, 17, 32, 613) or status == 429:
         return SocialRateLimitError(message)
+    # Code 100 with subcode 33: the object cannot be loaded for lack of permission (the Page or the account was taken
+    # from the token's user): new credentials are needed, as for a rejected token.
+    if code == 100 and error.get("error_subcode") == 33:
+        return SocialAuthError(message)
     if code in (10, 102, 190, 200) or error.get("type") == "OAuthException" or status in (401, 403):
         return SocialAuthError(message)
     return SocialError(message)
@@ -262,20 +268,22 @@ class InstagramApi:
     async def linked_accounts(self) -> list[dict[str, Any]]:
         """Facebook Login: the Instagram professional accounts linked to the Pages the token manages (a system user's
         token: the Pages assigned to it in the business portfolio), with their counts."""
-        status, data = await _json(
-            self._session,
-            "GET",
-            FACEBOOK_PAGES,
-            params={"fields": f"instagram_business_account{{{FACEBOOK_IG_FIELDS}}}", "limit": "100"},
-            headers=self._bearer,
-        )
-        if status != 200 or not isinstance(data, dict) or "error" in data:
-            raise _instagram_error(status, data)
         found: dict[str, dict[str, Any]] = {}
-        for page in data.get("data") or []:
-            ig = page.get("instagram_business_account") if isinstance(page, dict) else None
-            if isinstance(ig, dict) and ig.get("id"):
-                found.setdefault(str(ig["id"]), _instagram_account(ig, ig["id"]))
+        params = {"fields": f"instagram_business_account{{{FACEBOOK_IG_FIELDS}}}", "limit": "100"}
+        # Page after page by the `after` cursor (not `paging.next`, a URL that may carry the token), bounded.
+        for _ in range(FACEBOOK_MAX_PAGES):
+            status, data = await _json(self._session, "GET", FACEBOOK_PAGES, params=params, headers=self._bearer)
+            if status != 200 or not isinstance(data, dict) or "error" in data:
+                raise _instagram_error(status, data)
+            for page in data.get("data") or []:
+                ig = page.get("instagram_business_account") if isinstance(page, dict) else None
+                if isinstance(ig, dict) and ig.get("id"):
+                    found.setdefault(str(ig["id"]), _instagram_account(ig, ig["id"]))
+            paging = data.get("paging") if isinstance(data.get("paging"), dict) else {}
+            after = (paging.get("cursors") or {}).get("after") if paging.get("next") else None
+            if not after:
+                break
+            params = {**params, "after": str(after)}
         return list(found.values())
 
     async def refresh_token(self) -> tuple[str, int]:

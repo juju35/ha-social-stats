@@ -103,9 +103,9 @@ An app in development mode is enough for your own accounts: no app review is nee
 
 1. Link the Instagram professional account to a Facebook Page of the portfolio.
 2. In *Business settings → Users → System users*, add a system user, assign it the app and the Page, and **Generate new token** with `instagram_basic` and `pages_show_list` (plus `business_management`), expiring **Never**.
-3. Paste the token (`EAA…`) in Home Assistant. When it reaches several Instagram accounts, pick the one to follow; add one entry per account.
+3. Paste the token (`EAA…`) in Home Assistant. When it reaches several Instagram accounts, pick the one to follow (the accounts already added are not offered again); add one entry per account.
 
-A system user's token does not end, so it is not refreshed. A Facebook user token (60 days) works too, but asks for a new one when it ends. An existing entry can move from one login to the other with *Reconfigure → new credentials* (reauthentication), for the same account.
+A system user's token does not end, so it is not refreshed. A Facebook user token (60 days) works too, but asks for a new one when it ends. An existing entry moves from one login to the other, for the same account and with its history, with **Reconfigure** in the entry's menu (*Settings → Devices & services → Social Stats*): paste the new token. Reconfigure also takes a new YouTube key or new TikTok tokens at any time.
 
 #### TikTok
 

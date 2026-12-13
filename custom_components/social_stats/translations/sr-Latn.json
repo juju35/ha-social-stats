@@ -54,6 +54,17 @@
           "client_secret": "Tajna klijenta",
           "refresh_token": "Token za osvežavanje"
         }
+      },
+      "reconfigure": {
+        "title": "Promena akreditiva",
+        "description": "Unesite novi ključ ili nove tokene za {account} — za Instagram, token prijave preko Instagram-a (IG…) ili preko Facebook-a (EAA…). Mora biti isti nalog.",
+        "data": {
+          "api_key": "API ključ",
+          "access_token": "Pristupni token",
+          "client_key": "Ključ klijenta",
+          "client_secret": "Tajna klijenta",
+          "refresh_token": "Token za osvežavanje"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Ovaj nalog je već dodat.",
       "reauth_successful": "Podaci za prijavu su ažurirani.",
-      "wrong_account": "Ovi podaci za prijavu pripadaju drugom nalogu."
+      "wrong_account": "Ovi podaci za prijavu pripadaju drugom nalogu.",
+      "reconfigure_successful": "Akreditivi su ažurirani."
     }
   },
   "options": {

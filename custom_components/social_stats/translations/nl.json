@@ -54,6 +54,17 @@
           "client_secret": "Clientgeheim",
           "refresh_token": "Vernieuwingstoken"
         }
+      },
+      "reconfigure": {
+        "title": "Inloggegevens wijzigen",
+        "description": "Voer een nieuwe sleutel of nieuwe tokens in voor {account} — voor Instagram een token van inloggen met Instagram (IG…) of met Facebook (EAA…). Het moet hetzelfde account zijn.",
+        "data": {
+          "api_key": "API-sleutel",
+          "access_token": "Toegangstoken",
+          "client_key": "Clientsleutel",
+          "client_secret": "Clientgeheim",
+          "refresh_token": "Vernieuwingstoken"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Dit account is al toegevoegd.",
       "reauth_successful": "Inloggegevens bijgewerkt.",
-      "wrong_account": "Deze inloggegevens horen bij een ander account."
+      "wrong_account": "Deze inloggegevens horen bij een ander account.",
+      "reconfigure_successful": "Inloggegevens bijgewerkt."
     }
   },
   "options": {

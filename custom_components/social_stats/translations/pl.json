@@ -54,6 +54,17 @@
           "client_secret": "Sekret klienta",
           "refresh_token": "Token odświeżania"
         }
+      },
+      "reconfigure": {
+        "title": "Zmień dane logowania",
+        "description": "Wprowadź nowy klucz lub nowe tokeny dla {account} — dla Instagrama token logowania przez Instagram (IG…) lub przez Facebook (EAA…). Musi to być to samo konto.",
+        "data": {
+          "api_key": "Klucz API",
+          "access_token": "Token dostępu",
+          "client_key": "Klucz klienta",
+          "client_secret": "Sekret klienta",
+          "refresh_token": "Token odświeżania"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "To konto jest już dodane.",
       "reauth_successful": "Dane logowania zaktualizowane.",
-      "wrong_account": "Te dane logowania należą do innego konta."
+      "wrong_account": "Te dane logowania należą do innego konta.",
+      "reconfigure_successful": "Dane logowania zaktualizowane."
     }
   },
   "options": {

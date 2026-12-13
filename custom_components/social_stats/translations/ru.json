@@ -54,6 +54,17 @@
           "client_secret": "Секрет клиента",
           "refresh_token": "Токен обновления"
         }
+      },
+      "reconfigure": {
+        "title": "Изменить учётные данные",
+        "description": "Введите новый ключ или новые токены для {account} — для Instagram токен входа через Instagram (IG…) или через Facebook (EAA…). Это должен быть тот же аккаунт.",
+        "data": {
+          "api_key": "Ключ API",
+          "access_token": "Токен доступа",
+          "client_key": "Ключ клиента",
+          "client_secret": "Секрет клиента",
+          "refresh_token": "Токен обновления"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Этот аккаунт уже добавлен.",
       "reauth_successful": "Учётные данные обновлены.",
-      "wrong_account": "Эти учётные данные принадлежат другому аккаунту."
+      "wrong_account": "Эти учётные данные принадлежат другому аккаунту.",
+      "reconfigure_successful": "Учётные данные обновлены."
     }
   },
   "options": {

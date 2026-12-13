@@ -54,6 +54,17 @@
           "client_secret": "Client-Geheimnis",
           "refresh_token": "Aktualisierungstoken"
         }
+      },
+      "reconfigure": {
+        "title": "Zugangsdaten ändern",
+        "description": "Gib einen neuen Schlüssel oder neue Tokens für {account} ein — für Instagram ein Token des Instagram-Logins (IG…) oder des Facebook-Logins (EAA…). Es muss dasselbe Konto sein.",
+        "data": {
+          "api_key": "API-Schlüssel",
+          "access_token": "Zugriffstoken",
+          "client_key": "Client-Schlüssel",
+          "client_secret": "Client-Geheimnis",
+          "refresh_token": "Aktualisierungstoken"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Dieses Konto ist bereits hinzugefügt.",
       "reauth_successful": "Zugangsdaten aktualisiert.",
-      "wrong_account": "Diese Zugangsdaten gehören zu einem anderen Konto."
+      "wrong_account": "Diese Zugangsdaten gehören zu einem anderen Konto.",
+      "reconfigure_successful": "Zugangsdaten aktualisiert."
     }
   },
   "options": {

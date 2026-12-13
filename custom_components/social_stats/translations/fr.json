@@ -54,6 +54,17 @@
           "client_secret": "Secret client",
           "refresh_token": "Jeton de rafraîchissement"
         }
+      },
+      "reconfigure": {
+        "title": "Changer les identifiants",
+        "description": "Saisissez une nouvelle clé ou de nouveaux jetons pour {account} — pour Instagram, un jeton de la connexion Instagram (IG…) ou de la connexion Facebook (EAA…). Ce doit être le même compte.",
+        "data": {
+          "api_key": "Clé API",
+          "access_token": "Jeton d'accès",
+          "client_key": "Clé client",
+          "client_secret": "Secret client",
+          "refresh_token": "Jeton de rafraîchissement"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "Ce compte est déjà ajouté.",
       "reauth_successful": "Identifiants mis à jour.",
-      "wrong_account": "Ces identifiants appartiennent à un autre compte."
+      "wrong_account": "Ces identifiants appartiennent à un autre compte.",
+      "reconfigure_successful": "Identifiants mis à jour."
     }
   },
   "options": {

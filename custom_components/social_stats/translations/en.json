@@ -54,6 +54,17 @@
           "client_secret": "Client secret",
           "refresh_token": "Refresh token"
         }
+      },
+      "reconfigure": {
+        "title": "Change credentials",
+        "description": "Enter a new key or new tokens for {account} — for Instagram, a token of Instagram Login (IG…) or of Facebook Login (EAA…). It must be the same account.",
+        "data": {
+          "api_key": "API key",
+          "access_token": "Access token",
+          "client_key": "Client key",
+          "client_secret": "Client secret",
+          "refresh_token": "Refresh token"
+        }
       }
     },
     "error": {
@@ -66,7 +77,8 @@
     "abort": {
       "already_configured": "This account is already added.",
       "reauth_successful": "Credentials updated.",
-      "wrong_account": "These credentials belong to another account."
+      "wrong_account": "These credentials belong to another account.",
+      "reconfigure_successful": "Credentials updated."
     }
   },
   "options": {
