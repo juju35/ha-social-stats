@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Instagram nalog",
-        "description": "Business ili Creator nalog i Meta aplikacija sa Instagram API i prijavom Instagram Login: nalepite pristupni token naloga. Automatski se obnavlja.",
+        "description": "Poslovni ili kreatorski nalog i Meta aplikacija sa Instagram API — prijava preko Instagram-a (IG… token, obnavlja se automatski) ili preko Facebook-a, podrazumevana kod novih aplikacija (EAA… token, najbolje token sistemskog korisnika koji nikada ne ističe).",
         "data": {
           "access_token": "Pristupni token"
+        }
+      },
+      "instagram_account": {
+        "title": "Instagram nalog",
+        "description": "Ovaj token pristupa više Instagram naloga: izaberite onaj koji pratite.",
+        "data": {
+          "instagram_id": "Nalog"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Tajna klijenta",
           "refresh_token": "Token za osvežavanje"
         }
+      },
+      "reconfigure": {
+        "title": "Promena akreditiva",
+        "description": "Unesite novi ključ ili nove tokene za {account} — za Instagram, token prijave preko Instagram-a (IG…) ili preko Facebook-a (EAA…). Mora biti isti nalog.",
+        "data": {
+          "api_key": "API ključ",
+          "access_token": "Pristupni token",
+          "client_key": "Ključ klijenta",
+          "client_secret": "Tajna klijenta",
+          "refresh_token": "Token za osvežavanje"
+        }
       }
     },
     "error": {
       "invalid_auth": "Ključ ili token je odbijen ili mu nedostaje dozvola.",
       "cannot_connect": "Platforma nije dostupna. Pokušajte kasnije.",
       "rate_limited": "Kvota platforme je dostignuta. Pokušajte kasnije.",
-      "channel_not_found": "Nije pronađen YouTube kanal sa ovom oznakom, ID ili adresom."
+      "channel_not_found": "Nije pronađen YouTube kanal sa ovom oznakom, ID ili adresom.",
+      "no_instagram_account": "Nijedan profesionalni Instagram nalog nije povezan sa stranicama ovog tokena (ili nije ovaj nalog)."
     },
     "abort": {
       "already_configured": "Ovaj nalog je već dodat.",
       "reauth_successful": "Podaci za prijavu su ažurirani.",
-      "wrong_account": "Ovi podaci za prijavu pripadaju drugom nalogu."
+      "wrong_account": "Ovi podaci za prijavu pripadaju drugom nalogu.",
+      "reconfigure_successful": "Akreditivi su ažurirani."
     }
   },
   "options": {

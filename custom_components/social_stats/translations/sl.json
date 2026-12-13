@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Račun Instagram",
-        "description": "Račun Business ali Creator in aplikacija Meta z Instagram API with Instagram Login: prilepite dostopni žeton računa. Samodejno se obnavlja.",
+        "description": "Poslovni ali ustvarjalski račun in aplikacija Meta z Instagram API — prijava z Instagramom (žeton IG…, samodejno obnovljen) ali s Facebookom, privzeto v novih aplikacijah (žeton EAA…, najbolje žeton sistemskega uporabnika, ki nikoli ne poteče).",
         "data": {
           "access_token": "Dostopni žeton"
+        }
+      },
+      "instagram_account": {
+        "title": "Račun Instagram",
+        "description": "Ta žeton doseže več računov Instagram: izberite tistega, ki ga želite spremljati.",
+        "data": {
+          "instagram_id": "Račun"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Skrivnost odjemalca",
           "refresh_token": "Žeton za osvežitev"
         }
+      },
+      "reconfigure": {
+        "title": "Spremeni poverilnice",
+        "description": "Vnesite nov ključ ali nove žetone za {account} — za Instagram žeton prijave z Instagramom (IG…) ali s Facebookom (EAA…). Biti mora isti račun.",
+        "data": {
+          "api_key": "Ključ API",
+          "access_token": "Dostopni žeton",
+          "client_key": "Ključ odjemalca",
+          "client_secret": "Skrivnost odjemalca",
+          "refresh_token": "Žeton za osvežitev"
+        }
       }
     },
     "error": {
       "invalid_auth": "Ključ ali žeton je bil zavrnjen ali mu manjka dovoljenje.",
       "cannot_connect": "Platforma ni dosegljiva. Poskusite pozneje.",
       "rate_limited": "Kvota platforme je dosežena. Poskusite pozneje.",
-      "channel_not_found": "Ni bilo najdenega kanala YouTube s tem identifikatorjem, ID-jem ali URL-jem."
+      "channel_not_found": "Ni bilo najdenega kanala YouTube s tem identifikatorjem, ID-jem ali URL-jem.",
+      "no_instagram_account": "S stranmi tega žetona ni povezan noben profesionalni račun Instagram (ali ne ta račun)."
     },
     "abort": {
       "already_configured": "Ta račun je že dodan.",
       "reauth_successful": "Poverilnice so posodobljene.",
-      "wrong_account": "Te poverilnice pripadajo drugemu računu."
+      "wrong_account": "Te poverilnice pripadajo drugemu računu.",
+      "reconfigure_successful": "Poverilnice so posodobljene."
     }
   },
   "options": {

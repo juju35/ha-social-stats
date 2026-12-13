@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Cont Instagram",
-        "description": "Un cont Business sau Creator și o aplicație Meta cu Instagram API with Instagram Login: lipește tokenul de acces al contului. Este reînnoit automat.",
+        "description": "Un cont Business sau Creator și o aplicație Meta cu API-ul Instagram — autentificare Instagram (un token IG…, reînnoit automat) sau Facebook, implicită în aplicațiile noi (un token EAA…, ideal al unui utilizator de sistem care nu expiră niciodată).",
         "data": {
           "access_token": "Token de acces"
+        }
+      },
+      "instagram_account": {
+        "title": "Cont Instagram",
+        "description": "Acest token ajunge la mai multe conturi Instagram: alegeți-l pe cel de urmărit.",
+        "data": {
+          "instagram_id": "Cont"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Secret client",
           "refresh_token": "Token de reîmprospătare"
         }
+      },
+      "reconfigure": {
+        "title": "Schimbă datele de acces",
+        "description": "Introduceți o cheie nouă sau tokenuri noi pentru {account} — pentru Instagram, un token de autentificare Instagram (IG…) sau Facebook (EAA…). Trebuie să fie același cont.",
+        "data": {
+          "api_key": "Cheie API",
+          "access_token": "Token de acces",
+          "client_key": "Cheie client",
+          "client_secret": "Secret client",
+          "refresh_token": "Token de reîmprospătare"
+        }
       }
     },
     "error": {
       "invalid_auth": "Cheia sau tokenul a fost respins ori îi lipsește o permisiune.",
       "cannot_connect": "Platforma nu poate fi contactată. Încearcă mai târziu.",
       "rate_limited": "Cota platformei a fost atinsă. Încearcă mai târziu.",
-      "channel_not_found": "Nu s-a găsit niciun canal YouTube cu acest identificator, ID sau URL."
+      "channel_not_found": "Nu s-a găsit niciun canal YouTube cu acest identificator, ID sau URL.",
+      "no_instagram_account": "Niciun cont profesional Instagram nu este legat de Paginile acestui token (sau nu acest cont)."
     },
     "abort": {
       "already_configured": "Acest cont este deja adăugat.",
       "reauth_successful": "Datele de autentificare au fost actualizate.",
-      "wrong_account": "Aceste date de autentificare aparțin altui cont."
+      "wrong_account": "Aceste date de autentificare aparțin altui cont.",
+      "reconfigure_successful": "Datele de acces au fost actualizate."
     }
   },
   "options": {

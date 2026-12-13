@@ -44,6 +44,22 @@ INSTAGRAM_OK = {
     "media_count": 486,
 }
 INSTAGRAM_BAD_TOKEN = {"error": {"message": "Error validating access token", "type": "OAuthException", "code": 190}}
+FACEBOOK_IG = {k: v for k, v in INSTAGRAM_OK.items() if k != "user_id"}
+FACEBOOK_PAGES_ONE = {"data": [{"id": "1001", "instagram_business_account": FACEBOOK_IG}, {"id": "1002"}]}
+FACEBOOK_PAGES_TWO = {
+    "data": [
+        {"id": "1001", "instagram_business_account": FACEBOOK_IG},
+        {
+            "id": "1003",
+            "instagram_business_account": {
+                **FACEBOOK_IG,
+                "id": "17841400000000001",
+                "username": "maker.shop",
+                "name": "Maker Shop",
+            },
+        },
+    ]
+}
 INSTAGRAM_REFRESHED = {"access_token": "ig-token-2", "token_type": "bearer", "expires_in": 5184000}
 
 TIKTOK_TOKEN_OK = {
@@ -73,4 +89,5 @@ TIKTOK_USER_OK = {
 
 YOUTUBE_DATA = {CONF_PLATFORM: "youtube", CONF_API_KEY: "yt-key", CONF_CHANNEL_ID: CHANNEL_ID}
 INSTAGRAM_DATA = {CONF_PLATFORM: "instagram", CONF_ACCESS_TOKEN: "ig-token"}
+FACEBOOK_DATA = {CONF_PLATFORM: "instagram", CONF_ACCESS_TOKEN: "EAAsystem", "instagram_id": "17841400000000000"}
 TIKTOK_DATA = {CONF_PLATFORM: "tiktok", CONF_CLIENT_KEY: "ck", CONF_CLIENT_SECRET: "cs", CONF_REFRESH_TOKEN: "rft.1"}

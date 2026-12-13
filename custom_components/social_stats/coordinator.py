@@ -26,6 +26,7 @@ from .const import (
     CONF_CHANNEL_ID,
     CONF_CLIENT_KEY,
     CONF_CLIENT_SECRET,
+    CONF_INSTAGRAM_ID,
     CONF_PLATFORM,
     CONF_REFRESH_EXPIRES_AT,
     CONF_REFRESH_TOKEN,
@@ -63,7 +64,7 @@ class SocialCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self.platform == PLATFORM_YOUTUBE:
             self.youtube = YouTubeApi(session, data[CONF_API_KEY])
         elif self.platform == PLATFORM_INSTAGRAM:
-            self.instagram = InstagramApi(session, data[CONF_ACCESS_TOKEN])
+            self.instagram = InstagramApi(session, data[CONF_ACCESS_TOKEN], data.get(CONF_INSTAGRAM_ID))
         else:
             self.tiktok = TikTokApi(session, data[CONF_CLIENT_KEY], data[CONF_CLIENT_SECRET], data[CONF_REFRESH_TOKEN])
         self._access_expires: datetime | None = None
@@ -103,6 +104,9 @@ class SocialCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def _maybe_refresh_instagram(self) -> None:
         """Refresh the long-lived token once a day, so that it never comes close to its 60 days."""
         assert self.instagram is not None
+        if self.instagram.facebook:
+            # Facebook Login tokens are not refreshed this way: a system user's token does not end.
+            return
         data = self.config_entry.data
         now = dt_util.utcnow()
         refreshed = _parse(data.get(CONF_TOKEN_REFRESHED_AT))

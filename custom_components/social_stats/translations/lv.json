@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Instagram konts",
-        "description": "Business vai Creator konts un Meta lietotne ar Instagram API with Instagram Login: ielīmē konta piekļuves pilnvaru. Tā tiek atjaunota automātiski.",
+        "description": "Uzņēmuma vai autora konts un Meta lietotne ar Instagram API — pieteikšanās ar Instagram (IG… marķieris, atjaunojas automātiski) vai ar Facebook, noklusējums jaunām lietotnēm (EAA… marķieris, vēlams sistēmas lietotāja marķieris, kas nekad nebeidzas).",
         "data": {
           "access_token": "Piekļuves pilnvara"
+        }
+      },
+      "instagram_account": {
+        "title": "Instagram konts",
+        "description": "Šis marķieris sasniedz vairākus Instagram kontus: izvēlieties sekojamo.",
+        "data": {
+          "instagram_id": "Konts"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Klienta noslēpums",
           "refresh_token": "Atsvaidzināšanas pilnvara"
         }
+      },
+      "reconfigure": {
+        "title": "Mainīt piekļuves datus",
+        "description": "Ievadiet jaunu atslēgu vai jaunus marķierus kontam {account} — Instagram gadījumā pieteikšanās ar Instagram (IG…) vai ar Facebook (EAA…) marķieri. Tam jābūt tam pašam kontam.",
+        "data": {
+          "api_key": "API atslēga",
+          "access_token": "Piekļuves pilnvara",
+          "client_key": "Klienta atslēga",
+          "client_secret": "Klienta noslēpums",
+          "refresh_token": "Atsvaidzināšanas pilnvara"
+        }
       }
     },
     "error": {
       "invalid_auth": "Atslēga vai pilnvara tika noraidīta, vai tai trūkst atļaujas.",
       "cannot_connect": "Platforma nav sasniedzama. Mēģini vēlāk.",
       "rate_limited": "Platformas kvota ir sasniegta. Mēģini vēlāk.",
-      "channel_not_found": "Netika atrasts neviens YouTube kanāls ar šo identifikatoru, ID vai URL."
+      "channel_not_found": "Netika atrasts neviens YouTube kanāls ar šo identifikatoru, ID vai URL.",
+      "no_instagram_account": "Ar šī marķiera lapām nav saistīts neviens profesionāls Instagram konts (vai ne šis konts)."
     },
     "abort": {
       "already_configured": "Šis konts jau ir pievienots.",
       "reauth_successful": "Akreditācijas dati atjaunināti.",
-      "wrong_account": "Šie akreditācijas dati pieder citam kontam."
+      "wrong_account": "Šie akreditācijas dati pieder citam kontam.",
+      "reconfigure_successful": "Piekļuves dati atjaunināti."
     }
   },
   "options": {

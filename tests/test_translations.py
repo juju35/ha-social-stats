@@ -13,7 +13,7 @@ LATIN = re.compile(r"[A-Za-z]")
 # Proper names, brands, codes and units that stay in Latin letters in the Cyrillic text.
 LATIN_IN_CYRILLIC = re.compile(
     r"Home Assistant|Social Stats|YouTube Data API v3|Instagram Login|YouTube|Instagram|TikTok"
-    r"|Google Cloud|Google|Meta|Business|Creator|Login Kit|API|UC|@|ID"
+    r"|Google Cloud|Google|Facebook|Meta|EAA|IG|Business|Creator|Login Kit|API|UC|@|ID"
     r"|config_entry_id|client_key|client_secret|refresh_token|access token|user\.info\.stats|\{\w+\}"
 )
 

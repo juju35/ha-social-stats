@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Instagram-konto",
-        "description": "Ett Business- eller Creator-konto och en Meta-app med Instagram API with Instagram Login: klistra in kontots åtkomsttoken. Den förnyas automatiskt.",
+        "description": "Ett företags- eller kreatörskonto och en Meta-app med Instagram API — inloggning med Instagram (en IG…-token, förnyas automatiskt) eller med Facebook, standard i nya appar (en EAA…-token, helst en systemanvändares token som aldrig upphör).",
         "data": {
           "access_token": "Åtkomsttoken"
+        }
+      },
+      "instagram_account": {
+        "title": "Instagram-konto",
+        "description": "Den här token når flera Instagram-konton: välj det som ska följas.",
+        "data": {
+          "instagram_id": "Konto"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Klienthemlighet",
           "refresh_token": "Uppdateringstoken"
         }
+      },
+      "reconfigure": {
+        "title": "Ändra inloggningsuppgifter",
+        "description": "Ange en ny nyckel eller nya tokens för {account} — för Instagram en token från inloggning med Instagram (IG…) eller med Facebook (EAA…). Det måste vara samma konto.",
+        "data": {
+          "api_key": "API-nyckel",
+          "access_token": "Åtkomsttoken",
+          "client_key": "Klientnyckel",
+          "client_secret": "Klienthemlighet",
+          "refresh_token": "Uppdateringstoken"
+        }
       }
     },
     "error": {
       "invalid_auth": "Nyckeln eller token avvisades, eller saknar en behörighet.",
       "cannot_connect": "Plattformen kan inte nås. Försök igen senare.",
       "rate_limited": "Plattformens kvot är nådd. Försök igen senare.",
-      "channel_not_found": "Ingen YouTube-kanal hittades med detta handle, ID eller URL."
+      "channel_not_found": "Ingen YouTube-kanal hittades med detta handle, ID eller URL.",
+      "no_instagram_account": "Inget professionellt Instagram-konto är kopplat till den här tokens sidor (eller inte det här kontot)."
     },
     "abort": {
       "already_configured": "Det här kontot är redan tillagt.",
       "reauth_successful": "Inloggningsuppgifterna har uppdaterats.",
-      "wrong_account": "Dessa inloggningsuppgifter tillhör ett annat konto."
+      "wrong_account": "Dessa inloggningsuppgifter tillhör ett annat konto.",
+      "reconfigure_successful": "Inloggningsuppgifterna har uppdaterats."
     }
   },
   "options": {

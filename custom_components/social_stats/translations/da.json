@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Instagram-konto",
-        "description": "En Business- eller Creator-konto og en Meta-app med Instagram API with Instagram Login: indsæt kontoens adgangstoken. Det fornyes automatisk.",
+        "description": "En virksomheds- eller skaberkonto og en Meta-app med Instagram API — login med Instagram (et IG…-token, fornyes automatisk) eller med Facebook, standard i nye apps (et EAA…-token, helst en systembrugers token, der aldrig udløber).",
         "data": {
           "access_token": "Adgangstoken"
+        }
+      },
+      "instagram_account": {
+        "title": "Instagram-konto",
+        "description": "Dette token når flere Instagram-konti: vælg den, der skal følges.",
+        "data": {
+          "instagram_id": "Konto"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Klienthemmelighed",
           "refresh_token": "Opdateringstoken"
         }
+      },
+      "reconfigure": {
+        "title": "Skift loginoplysninger",
+        "description": "Angiv en ny nøgle eller nye tokens for {account} — for Instagram et token fra login med Instagram (IG…) eller med Facebook (EAA…). Det skal være den samme konto.",
+        "data": {
+          "api_key": "API-nøgle",
+          "access_token": "Adgangstoken",
+          "client_key": "Klientnøgle",
+          "client_secret": "Klienthemmelighed",
+          "refresh_token": "Opdateringstoken"
+        }
       }
     },
     "error": {
       "invalid_auth": "Nøglen eller tokenet blev afvist, eller der mangler en tilladelse.",
       "cannot_connect": "Platformen kan ikke nås. Prøv igen senere.",
       "rate_limited": "Platformens kvote er nået. Prøv igen senere.",
-      "channel_not_found": "Ingen YouTube-kanal fundet med dette handle, ID eller URL."
+      "channel_not_found": "Ingen YouTube-kanal fundet med dette handle, ID eller URL.",
+      "no_instagram_account": "Ingen professionel Instagram-konto er knyttet til dette tokens sider (eller ikke denne konto)."
     },
     "abort": {
       "already_configured": "Denne konto er allerede tilføjet.",
       "reauth_successful": "Loginoplysninger opdateret.",
-      "wrong_account": "Disse loginoplysninger tilhører en anden konto."
+      "wrong_account": "Disse loginoplysninger tilhører en anden konto.",
+      "reconfigure_successful": "Loginoplysninger opdateret."
     }
   },
   "options": {

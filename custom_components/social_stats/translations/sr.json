@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Instagram налог",
-        "description": "Business или Creator налог и Meta апликација са Instagram API и пријавом Instagram Login: налепите приступни токен налога. Аутоматски се обнавља.",
+        "description": "Пословни или креаторски налог и Meta апликација са Instagram API — пријава преко Instagram-а (IG… токен, обнавља се аутоматски) или преко Facebook-а, подразумевана код нових апликација (EAA… токен, најбоље токен системског корисника који никада не истиче).",
         "data": {
           "access_token": "Приступни токен"
+        }
+      },
+      "instagram_account": {
+        "title": "Instagram налог",
+        "description": "Овај токен приступа више Instagram налога: изаберите онај који пратите.",
+        "data": {
+          "instagram_id": "Налог"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Тајна клијента",
           "refresh_token": "Токен за освежавање"
         }
+      },
+      "reconfigure": {
+        "title": "Промена акредитива",
+        "description": "Унесите нови кључ или нове токене за {account} — за Instagram, токен пријаве преко Instagram-а (IG…) или преко Facebook-а (EAA…). Мора бити исти налог.",
+        "data": {
+          "api_key": "API кључ",
+          "access_token": "Приступни токен",
+          "client_key": "Кључ клијента",
+          "client_secret": "Тајна клијента",
+          "refresh_token": "Токен за освежавање"
+        }
       }
     },
     "error": {
       "invalid_auth": "Кључ или токен је одбијен или му недостаје дозвола.",
       "cannot_connect": "Платформа није доступна. Покушајте касније.",
       "rate_limited": "Квота платформе је достигнута. Покушајте касније.",
-      "channel_not_found": "Није пронађен YouTube канал са овом ознаком, ID или адресом."
+      "channel_not_found": "Није пронађен YouTube канал са овом ознаком, ID или адресом.",
+      "no_instagram_account": "Ниједан професионални Instagram налог није повезан са страницама овог токена (или није овај налог)."
     },
     "abort": {
       "already_configured": "Овај налог је већ додат.",
       "reauth_successful": "Подаци за пријаву су ажурирани.",
-      "wrong_account": "Ови подаци за пријаву припадају другом налогу."
+      "wrong_account": "Ови подаци за пријаву припадају другом налогу.",
+      "reconfigure_successful": "Акредитиви су ажурирани."
     }
   },
   "options": {

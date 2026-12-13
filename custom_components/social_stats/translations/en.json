@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Instagram account",
-        "description": "A Business or Creator account and a Meta app with the Instagram API with Instagram Login: paste the account's access token. It is refreshed automatically.",
+        "description": "A Business or Creator account and a Meta app with the Instagram API — Instagram Login (an IG… token, refreshed automatically) or Facebook Login, the default of new apps (an EAA… token, best a system user's token that never expires).",
         "data": {
           "access_token": "Access token"
+        }
+      },
+      "instagram_account": {
+        "title": "Instagram account",
+        "description": "This token reaches several Instagram accounts: pick the one to follow.",
+        "data": {
+          "instagram_id": "Account"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Client secret",
           "refresh_token": "Refresh token"
         }
+      },
+      "reconfigure": {
+        "title": "Change credentials",
+        "description": "Enter a new key or new tokens for {account} — for Instagram, a token of Instagram Login (IG…) or of Facebook Login (EAA…). It must be the same account.",
+        "data": {
+          "api_key": "API key",
+          "access_token": "Access token",
+          "client_key": "Client key",
+          "client_secret": "Client secret",
+          "refresh_token": "Refresh token"
+        }
       }
     },
     "error": {
       "invalid_auth": "The key or token was rejected, or lacks a permission.",
       "cannot_connect": "Cannot reach the platform. Try again later.",
       "rate_limited": "The platform's quota is reached. Try again later.",
-      "channel_not_found": "No YouTube channel found with this handle, ID or URL."
+      "channel_not_found": "No YouTube channel found with this handle, ID or URL.",
+      "no_instagram_account": "No Instagram professional account is linked to the Pages of this token (or not this account)."
     },
     "abort": {
       "already_configured": "This account is already added.",
       "reauth_successful": "Credentials updated.",
-      "wrong_account": "These credentials belong to another account."
+      "wrong_account": "These credentials belong to another account.",
+      "reconfigure_successful": "Credentials updated."
     }
   },
   "options": {

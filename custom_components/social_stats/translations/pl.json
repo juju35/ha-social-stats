@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Konto Instagram",
-        "description": "Konto Business lub Creator i aplikacja Meta z Instagram API with Instagram Login: wklej token dostępu konta. Jest odnawiany automatycznie.",
+        "description": "Konto firmowe lub twórcy i aplikacja Meta z Instagram API — logowanie przez Instagram (token IG…, odnawiany automatycznie) lub przez Facebook, domyślne w nowych aplikacjach (token EAA…, najlepiej użytkownika systemowego, który nigdy nie wygasa).",
         "data": {
           "access_token": "Token dostępu"
+        }
+      },
+      "instagram_account": {
+        "title": "Konto Instagram",
+        "description": "Ten token daje dostęp do kilku kont Instagram: wybierz konto do śledzenia.",
+        "data": {
+          "instagram_id": "Konto"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Sekret klienta",
           "refresh_token": "Token odświeżania"
         }
+      },
+      "reconfigure": {
+        "title": "Zmień dane logowania",
+        "description": "Wprowadź nowy klucz lub nowe tokeny dla {account} — dla Instagrama token logowania przez Instagram (IG…) lub przez Facebook (EAA…). Musi to być to samo konto.",
+        "data": {
+          "api_key": "Klucz API",
+          "access_token": "Token dostępu",
+          "client_key": "Klucz klienta",
+          "client_secret": "Sekret klienta",
+          "refresh_token": "Token odświeżania"
+        }
       }
     },
     "error": {
       "invalid_auth": "Klucz lub token został odrzucony albo brakuje mu uprawnienia.",
       "cannot_connect": "Nie można połączyć się z platformą. Spróbuj później.",
       "rate_limited": "Wyczerpano limit platformy. Spróbuj później.",
-      "channel_not_found": "Nie znaleziono kanału YouTube o tym identyfikatorze, ID lub adresie URL."
+      "channel_not_found": "Nie znaleziono kanału YouTube o tym identyfikatorze, ID lub adresie URL.",
+      "no_instagram_account": "Z Stronami tego tokena nie jest powiązane żadne profesjonalne konto Instagram (lub nie to konto)."
     },
     "abort": {
       "already_configured": "To konto jest już dodane.",
       "reauth_successful": "Dane logowania zaktualizowane.",
-      "wrong_account": "Te dane logowania należą do innego konta."
+      "wrong_account": "Te dane logowania należą do innego konta.",
+      "reconfigure_successful": "Dane logowania zaktualizowane."
     }
   },
   "options": {

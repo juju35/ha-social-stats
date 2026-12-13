@@ -7,16 +7,20 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_ACCESS_TOKEN
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.social_stats.api import (
+    FACEBOOK_GRAPH,
+    FACEBOOK_PAGES,
     INSTAGRAM_ME,
     INSTAGRAM_REFRESH,
     TIKTOK_TOKEN,
     TIKTOK_USER,
     YOUTUBE_CHANNELS,
+    InstagramApi,
     SocialNotFoundError,
     parse_channel,
 )
@@ -31,6 +35,9 @@ from custom_components.social_stats.diagnostics import async_get_config_entry_di
 
 from .common import (
     CHANNEL_ID,
+    FACEBOOK_DATA,
+    FACEBOOK_IG,
+    FACEBOOK_PAGES_TWO,
     INSTAGRAM_BAD_TOKEN,
     INSTAGRAM_DATA,
     INSTAGRAM_OK,
@@ -180,6 +187,52 @@ async def test_instagram_young_token_is_used_as_it_is(hass, aioclient_mock):
     # Tried again in an hour, not at every update.
     refreshed = dt_util.parse_datetime(entry.data[CONF_TOKEN_REFRESHED_AT])
     assert dt_util.utcnow() - refreshed > timedelta(hours=22)
+
+
+async def test_instagram_facebook_login_reads_the_account_without_refresh(hass, aioclient_mock):
+    aioclient_mock.get(f"{FACEBOOK_GRAPH}/17841400000000000", json=FACEBOOK_IG)
+    entry = _entry(hass, FACEBOOK_DATA, "instagram_17841400000000000", "Instagram · Maker Lab")
+    await _setup(hass, entry)
+    assert entry.state is ConfigEntryState.LOADED
+    assert hass.states.get("sensor.instagram_maker_lab_followers").state == "20610"
+    assert hass.states.get("sensor.instagram_maker_lab_posts").state == "486"
+    # No Instagram Login refresh for a Facebook Login token, and the token stays out of the URL.
+    assert all(str(c[1]) != INSTAGRAM_REFRESH for c in aioclient_mock.mock_calls)
+    _, url, _, headers = aioclient_mock.mock_calls[0]
+    assert "access_token" not in url.query
+    assert headers["Authorization"] == "Bearer EAAsystem"
+    assert CONF_TOKEN_REFRESHED_AT not in entry.data
+
+
+async def test_instagram_facebook_login_lost_permission_asks_for_new_credentials(hass, aioclient_mock):
+    lost = {
+        "error": {"message": "Object does not exist", "type": "GraphMethodException", "code": 100, "error_subcode": 33}
+    }
+    aioclient_mock.get(f"{FACEBOOK_GRAPH}/17841400000000000", json=lost, status=400)
+    entry = _entry(hass, FACEBOOK_DATA, "instagram_17841400000000000", "Instagram · Maker Lab")
+    assert await async_setup_component(hass, "http", {})
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.SETUP_ERROR
+    assert [f["context"]["source"] for f in hass.config_entries.flow.async_progress()] == ["reauth"]
+
+
+async def test_instagram_facebook_login_reads_every_page_of_pages(hass, aioclient_mock):
+
+    first, second = FACEBOOK_PAGES_TWO["data"]
+    aioclient_mock.get(
+        FACEBOOK_PAGES,
+        params={"after": "c1"},
+        json={"data": [second]},
+    )
+    aioclient_mock.get(
+        FACEBOOK_PAGES,
+        json={"data": [first], "paging": {"cursors": {"after": "c1"}, "next": "https://graph.facebook.com/next"}},
+    )
+    accounts = await InstagramApi(async_get_clientsession(hass), "EAAsystem").linked_accounts()
+    assert [a["username"] for a in accounts] == ["@maker.lab", "@maker.shop"]
+    # The cursor, never the `next` URL, and never the token in the URL.
+    assert all("access_token" not in c[1].query for c in aioclient_mock.mock_calls)
 
 
 async def test_tiktok_rotated_refresh_token_is_saved(hass, aioclient_mock):

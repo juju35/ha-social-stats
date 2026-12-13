@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Účet Instagram",
-        "description": "Účet Business nebo Creator a aplikace Meta s Instagram API with Instagram Login: vložte přístupový token účtu. Obnovuje se automaticky.",
+        "description": "Firemní nebo tvůrčí účet a aplikace Meta s Instagram API — přihlášení přes Instagram (token IG…, obnovuje se automaticky) nebo přes Facebook, výchozí v nových aplikacích (token EAA…, nejlépe token systémového uživatele, který nikdy nevyprší).",
         "data": {
           "access_token": "Přístupový token"
+        }
+      },
+      "instagram_account": {
+        "title": "Účet Instagram",
+        "description": "Tento token má přístup k více účtům Instagram: vyberte ten, který chcete sledovat.",
+        "data": {
+          "instagram_id": "Účet"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Tajný klíč klienta",
           "refresh_token": "Obnovovací token"
         }
+      },
+      "reconfigure": {
+        "title": "Změnit přihlašovací údaje",
+        "description": "Zadejte nový klíč nebo nové tokeny pro {account} — pro Instagram token přihlášení přes Instagram (IG…) nebo přes Facebook (EAA…). Musí jít o stejný účet.",
+        "data": {
+          "api_key": "Klíč API",
+          "access_token": "Přístupový token",
+          "client_key": "Klíč klienta",
+          "client_secret": "Tajný klíč klienta",
+          "refresh_token": "Obnovovací token"
+        }
       }
     },
     "error": {
       "invalid_auth": "Klíč nebo token byl odmítnut nebo mu chybí oprávnění.",
       "cannot_connect": "Platforma je nedostupná. Zkuste to později.",
       "rate_limited": "Kvóta platformy je vyčerpána. Zkuste to později.",
-      "channel_not_found": "Nebyl nalezen žádný kanál YouTube s tímto identifikátorem, ID nebo URL."
+      "channel_not_found": "Nebyl nalezen žádný kanál YouTube s tímto identifikátorem, ID nebo URL.",
+      "no_instagram_account": "Se stránkami tohoto tokenu není propojen žádný profesionální účet Instagram (nebo ne tento účet)."
     },
     "abort": {
       "already_configured": "Tento účet je již přidán.",
       "reauth_successful": "Přihlašovací údaje byly aktualizovány.",
-      "wrong_account": "Tyto přihlašovací údaje patří jinému účtu."
+      "wrong_account": "Tyto přihlašovací údaje patří jinému účtu.",
+      "reconfigure_successful": "Přihlašovací údaje byly aktualizovány."
     }
   },
   "options": {

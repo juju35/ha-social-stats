@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Instagram-fiók",
-        "description": "Business vagy Creator fiók és egy Meta-alkalmazás az Instagram API with Instagram Login szolgáltatással: illeszd be a fiók hozzáférési tokenjét. Automatikusan megújul.",
+        "description": "Üzleti vagy alkotói fiók és egy Meta-alkalmazás az Instagram API-val — Instagram-bejelentkezés (IG… token, automatikusan megújul) vagy Facebook-bejelentkezés, az új alkalmazások alapértelmezése (EAA… token, lehetőleg egy soha le nem járó rendszerfelhasználói token).",
         "data": {
           "access_token": "Hozzáférési token"
+        }
+      },
+      "instagram_account": {
+        "title": "Instagram-fiók",
+        "description": "Ez a token több Instagram-fiókot is elér: válaszd ki a követendőt.",
+        "data": {
+          "instagram_id": "Fiók"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Kliens titok",
           "refresh_token": "Frissítési token"
         }
+      },
+      "reconfigure": {
+        "title": "Hitelesítő adatok módosítása",
+        "description": "Adj meg új kulcsot vagy új tokeneket ehhez: {account} — Instagramhoz Instagram-bejelentkezéses (IG…) vagy Facebook-bejelentkezéses (EAA…) tokent. Ugyanannak a fióknak kell lennie.",
+        "data": {
+          "api_key": "API-kulcs",
+          "access_token": "Hozzáférési token",
+          "client_key": "Kliens kulcs",
+          "client_secret": "Kliens titok",
+          "refresh_token": "Frissítési token"
+        }
       }
     },
     "error": {
       "invalid_auth": "A kulcsot vagy a tokent elutasították, vagy hiányzik egy engedély.",
       "cannot_connect": "A platform nem érhető el. Próbáld újra később.",
       "rate_limited": "Elfogyott a platform kvótája. Próbáld újra később.",
-      "channel_not_found": "Nem található YouTube-csatorna ezzel az azonosítóval, ID-val vagy URL-lel."
+      "channel_not_found": "Nem található YouTube-csatorna ezzel az azonosítóval, ID-val vagy URL-lel.",
+      "no_instagram_account": "Ennek a tokennek az oldalaihoz nem kapcsolódik szakmai Instagram-fiók (vagy nem ez a fiók)."
     },
     "abort": {
       "already_configured": "Ez a fiók már hozzá van adva.",
       "reauth_successful": "A hitelesítő adatok frissítve.",
-      "wrong_account": "Ezek a hitelesítő adatok egy másik fiókhoz tartoznak."
+      "wrong_account": "Ezek a hitelesítő adatok egy másik fiókhoz tartoznak.",
+      "reconfigure_successful": "Hitelesítő adatok frissítve."
     }
   },
   "options": {

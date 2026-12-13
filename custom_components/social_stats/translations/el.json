@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Λογαριασμός Instagram",
-        "description": "Λογαριασμός Business ή Creator και εφαρμογή Meta με το Instagram API with Instagram Login: επικολλήστε το διακριτικό πρόσβασης του λογαριασμού. Ανανεώνεται αυτόματα.",
+        "description": "Επαγγελματικός λογαριασμός ή λογαριασμός δημιουργού και μια εφαρμογή Meta με το Instagram API — σύνδεση με Instagram (token IG…, ανανεώνεται αυτόματα) ή με Facebook, η προεπιλογή των νέων εφαρμογών (token EAA…, ιδανικά ενός χρήστη συστήματος που δεν λήγει ποτέ).",
         "data": {
           "access_token": "Διακριτικό πρόσβασης"
+        }
+      },
+      "instagram_account": {
+        "title": "Λογαριασμός Instagram",
+        "description": "Αυτό το token φτάνει σε πολλούς λογαριασμούς Instagram: επιλέξτε αυτόν που θα παρακολουθείτε.",
+        "data": {
+          "instagram_id": "Λογαριασμός"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Μυστικό πελάτη",
           "refresh_token": "Διακριτικό ανανέωσης"
         }
+      },
+      "reconfigure": {
+        "title": "Αλλαγή διαπιστευτηρίων",
+        "description": "Εισαγάγετε νέο κλειδί ή νέα tokens για {account} — για το Instagram, token σύνδεσης με Instagram (IG…) ή με Facebook (EAA…). Πρέπει να είναι ο ίδιος λογαριασμός.",
+        "data": {
+          "api_key": "Κλειδί API",
+          "access_token": "Διακριτικό πρόσβασης",
+          "client_key": "Κλειδί πελάτη",
+          "client_secret": "Μυστικό πελάτη",
+          "refresh_token": "Διακριτικό ανανέωσης"
+        }
       }
     },
     "error": {
       "invalid_auth": "Το κλειδί ή το διακριτικό απορρίφθηκε ή του λείπει μια άδεια.",
       "cannot_connect": "Η πλατφόρμα δεν είναι προσβάσιμη. Δοκιμάστε αργότερα.",
       "rate_limited": "Το όριο της πλατφόρμας εξαντλήθηκε. Δοκιμάστε αργότερα.",
-      "channel_not_found": "Δεν βρέθηκε κανάλι YouTube με αυτό το αναγνωριστικό, ID ή URL."
+      "channel_not_found": "Δεν βρέθηκε κανάλι YouTube με αυτό το αναγνωριστικό, ID ή URL.",
+      "no_instagram_account": "Κανένας επαγγελματικός λογαριασμός Instagram δεν συνδέεται με τις Σελίδες αυτού του token (ή όχι αυτός ο λογαριασμός)."
     },
     "abort": {
       "already_configured": "Αυτός ο λογαριασμός έχει ήδη προστεθεί.",
       "reauth_successful": "Τα διαπιστευτήρια ενημερώθηκαν.",
-      "wrong_account": "Αυτά τα διαπιστευτήρια ανήκουν σε άλλον λογαριασμό."
+      "wrong_account": "Αυτά τα διαπιστευτήρια ανήκουν σε άλλον λογαριασμό.",
+      "reconfigure_successful": "Τα διαπιστευτήρια ενημερώθηκαν."
     }
   },
   "options": {

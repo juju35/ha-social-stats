@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Instagram-Konto",
-        "description": "Ein Business- oder Creator-Konto und eine Meta-App mit der Instagram API with Instagram Login: Füge das Zugriffstoken des Kontos ein. Es wird automatisch erneuert.",
+        "description": "Ein Business- oder Creator-Konto und eine Meta-App mit der Instagram API — Instagram-Login (ein IG…-Token, automatisch erneuert) oder Facebook-Login, der Standard neuer Apps (ein EAA…-Token, am besten der eines Systembenutzers, der nie abläuft).",
         "data": {
           "access_token": "Zugriffstoken"
+        }
+      },
+      "instagram_account": {
+        "title": "Instagram-Konto",
+        "description": "Dieser Token erreicht mehrere Instagram-Konten: Wähle das zu verfolgende aus.",
+        "data": {
+          "instagram_id": "Konto"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Client-Geheimnis",
           "refresh_token": "Aktualisierungstoken"
         }
+      },
+      "reconfigure": {
+        "title": "Zugangsdaten ändern",
+        "description": "Gib einen neuen Schlüssel oder neue Tokens für {account} ein — für Instagram ein Token des Instagram-Logins (IG…) oder des Facebook-Logins (EAA…). Es muss dasselbe Konto sein.",
+        "data": {
+          "api_key": "API-Schlüssel",
+          "access_token": "Zugriffstoken",
+          "client_key": "Client-Schlüssel",
+          "client_secret": "Client-Geheimnis",
+          "refresh_token": "Aktualisierungstoken"
+        }
       }
     },
     "error": {
       "invalid_auth": "Der Schlüssel oder das Token wurde abgelehnt oder es fehlt eine Berechtigung.",
       "cannot_connect": "Die Plattform ist nicht erreichbar. Versuche es später erneut.",
       "rate_limited": "Das Kontingent der Plattform ist erreicht. Versuche es später erneut.",
-      "channel_not_found": "Kein YouTube-Kanal mit diesem Handle, dieser ID oder URL gefunden."
+      "channel_not_found": "Kein YouTube-Kanal mit diesem Handle, dieser ID oder URL gefunden.",
+      "no_instagram_account": "Mit den Seiten dieses Tokens ist kein professionelles Instagram-Konto verknüpft (oder nicht dieses Konto)."
     },
     "abort": {
       "already_configured": "Dieses Konto ist bereits hinzugefügt.",
       "reauth_successful": "Zugangsdaten aktualisiert.",
-      "wrong_account": "Diese Zugangsdaten gehören zu einem anderen Konto."
+      "wrong_account": "Diese Zugangsdaten gehören zu einem anderen Konto.",
+      "reconfigure_successful": "Zugangsdaten aktualisiert."
     }
   },
   "options": {

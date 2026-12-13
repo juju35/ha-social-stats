@@ -23,9 +23,16 @@
       },
       "instagram": {
         "title": "Účet Instagram",
-        "description": "Účet Business alebo Creator a aplikácia Meta s Instagram API with Instagram Login: vložte prístupový token účtu. Obnovuje sa automaticky.",
+        "description": "Firemný alebo tvorcovský účet a aplikácia Meta s Instagram API — prihlásenie cez Instagram (token IG…, obnovuje sa automaticky) alebo cez Facebook, predvolené v nových aplikáciách (token EAA…, najlepšie token systémového používateľa, ktorý nikdy nevyprší).",
         "data": {
           "access_token": "Prístupový token"
+        }
+      },
+      "instagram_account": {
+        "title": "Účet Instagram",
+        "description": "Tento token má prístup k viacerým účtom Instagram: vyberte ten, ktorý chcete sledovať.",
+        "data": {
+          "instagram_id": "Účet"
         }
       },
       "tiktok": {
@@ -47,18 +54,31 @@
           "client_secret": "Tajomstvo klienta",
           "refresh_token": "Obnovovací token"
         }
+      },
+      "reconfigure": {
+        "title": "Zmeniť prihlasovacie údaje",
+        "description": "Zadajte nový kľúč alebo nové tokeny pre {account} — pre Instagram token prihlásenia cez Instagram (IG…) alebo cez Facebook (EAA…). Musí ísť o ten istý účet.",
+        "data": {
+          "api_key": "Kľúč API",
+          "access_token": "Prístupový token",
+          "client_key": "Kľúč klienta",
+          "client_secret": "Tajomstvo klienta",
+          "refresh_token": "Obnovovací token"
+        }
       }
     },
     "error": {
       "invalid_auth": "Kľúč alebo token bol odmietnutý alebo mu chýba oprávnenie.",
       "cannot_connect": "Platforma je nedostupná. Skúste to neskôr.",
       "rate_limited": "Kvóta platformy je vyčerpaná. Skúste to neskôr.",
-      "channel_not_found": "Nenašiel sa žiadny kanál YouTube s týmto identifikátorom, ID alebo URL."
+      "channel_not_found": "Nenašiel sa žiadny kanál YouTube s týmto identifikátorom, ID alebo URL.",
+      "no_instagram_account": "So stránkami tohto tokenu nie je prepojený žiadny profesionálny účet Instagram (alebo nie tento účet)."
     },
     "abort": {
       "already_configured": "Tento účet je už pridaný.",
       "reauth_successful": "Prihlasovacie údaje boli aktualizované.",
-      "wrong_account": "Tieto prihlasovacie údaje patria inému účtu."
+      "wrong_account": "Tieto prihlasovacie údaje patria inému účtu.",
+      "reconfigure_successful": "Prihlasovacie údaje boli aktualizované."
     }
   },
   "options": {

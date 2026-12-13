@@ -46,7 +46,7 @@ Home Assistant integration that follows the followers of your **YouTube**, **Ins
 
 - Home Assistant 2024.12 or later
 - **YouTube**: an API key of a Google Cloud project with the **YouTube Data API v3** enabled (free: one update costs 1 unit of the 10,000 daily units)
-- **Instagram**: a **Business or Creator** account and a Meta app with the **Instagram API with Instagram Login** — its access token
+- **Instagram**: a **Business or Creator** account and a Meta app with the **Instagram API** — an access token of *Instagram Login* (`IG…`) or of *Facebook Login* / Unified Login (`EAA…`, the default of new apps with a business portfolio)
 - **TikTok**: an app on the TikTok developer portal with **Login Kit** and the `user.info.stats` scope — its client key and secret, and a refresh token of your account
 
 <!-- ha-marketplace:exclude-start -->
@@ -98,6 +98,14 @@ YouTube rounds the subscriber counts it publishes (3 significant figures above 1
 3. In *API setup with Instagram login*, **Generate token** for your account, and paste it in Home Assistant.
 
 An app in development mode is enough for your own accounts: no app review is needed. The token is refreshed every day once it is 24 hours old.
+
+**With Facebook Login (Unified Login)** — what Meta offers by default to a new app attached to a business portfolio:
+
+1. Link the Instagram professional account to a Facebook Page of the portfolio.
+2. In *Business settings → Users → System users*, add a system user, assign it the app and the Page, and **Generate new token** with `instagram_basic` and `pages_show_list` (plus `business_management`), expiring **Never**.
+3. Paste the token (`EAA…`) in Home Assistant. When it reaches several Instagram accounts, pick the one to follow (the accounts already added are not offered again); add one entry per account.
+
+A system user's token does not end, so it is not refreshed. A Facebook user token (60 days) works too, but asks for a new one when it ends. An existing entry moves from one login to the other, for the same account and with its history, with **Reconfigure** in the entry's menu (*Settings → Devices & services → Social Stats*): paste the new token. Reconfigure also takes a new YouTube key or new TikTok tokens at any time.
 
 #### TikTok
 
