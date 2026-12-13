@@ -134,5 +134,5 @@ if (!customElements.get('social-mini-card')) {
   });
 }
 if (socialDefined) {
-  console.info(`%c SOCIAL-CARD %c v${SOCIAL_CARD_VERSION} `, 'color:#fff;background:#c2185b;font-weight:700', 'color:#c2185b;background:#fff');
+  console.info(`%c SOCIAL-CARD %c v${SOCIAL_CARD_VERSION} `, 'color:#fff;background:#ea5f9f;font-weight:700', 'color:#ea5f9f;background:#fff');
 }
