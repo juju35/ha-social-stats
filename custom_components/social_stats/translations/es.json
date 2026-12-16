@@ -25,7 +25,11 @@
         "title": "Cuenta de Instagram",
         "description": "Una cuenta de Empresa o Creador y una app de Meta con la API de Instagram — inicio de sesión de Instagram (un token IG…, renovado automáticamente) o de Facebook, el predeterminado de las apps nuevas (un token EAA…, mejor el de un usuario del sistema que nunca caduca).",
         "data": {
-          "access_token": "Token de acceso"
+          "access_token": "Token de acceso",
+          "instagram_id": "ID de la cuenta de Instagram (opcional)"
+        },
+        "data_description": {
+          "instagram_id": "Con un token EAA… sin página de Facebook, introduce el ID numérico que Meta muestra debajo del nombre de usuario. En otro caso, déjalo vacío."
         }
       },
       "instagram_account": {
@@ -72,7 +76,7 @@
       "cannot_connect": "No se puede contactar con la plataforma. Inténtalo más tarde.",
       "rate_limited": "Se ha alcanzado la cuota de la plataforma. Inténtalo más tarde.",
       "channel_not_found": "No se encontró ningún canal de YouTube con este identificador, ID o URL.",
-      "no_instagram_account": "Ninguna cuenta profesional de Instagram está vinculada a las páginas de este token (o no esta cuenta)."
+      "no_instagram_account": "No se encontró una cuenta profesional de Instagram que coincida. Comprueba el ID y los permisos del token."
     },
     "abort": {
       "already_configured": "Esta cuenta ya está añadida.",

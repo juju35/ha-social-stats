@@ -7,6 +7,7 @@ from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.social_stats.api import (
+    FACEBOOK_GRAPH,
     FACEBOOK_PAGES,
     INSTAGRAM_ME,
     TIKTOK_TOKEN,
@@ -26,6 +27,7 @@ from custom_components.social_stats.const import (
 
 from .common import (
     CHANNEL_ID,
+    FACEBOOK_IG,
     FACEBOOK_PAGES_ONE,
     FACEBOOK_PAGES_TWO,
     INSTAGRAM_BAD_TOKEN,
@@ -135,6 +137,8 @@ async def test_instagram_facebook_login(hass, aioclient_mock):
 
 async def test_instagram_facebook_login_picks_one_of_several(hass, aioclient_mock):
     aioclient_mock.get(FACEBOOK_PAGES, json=FACEBOOK_PAGES_TWO)
+    account = FACEBOOK_PAGES_TWO["data"][1]["instagram_business_account"]
+    aioclient_mock.get(f"{FACEBOOK_GRAPH}/{account['id']}", json=account)
     result = await _start(hass, "instagram")
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_ACCESS_TOKEN: "EAAsystem"})
     assert result["type"] is FlowResultType.FORM
@@ -153,7 +157,8 @@ async def test_instagram_facebook_login_without_account(hass, aioclient_mock):
 
 
 async def test_reauth_instagram_to_facebook_login(hass, aioclient_mock):
-    aioclient_mock.get(FACEBOOK_PAGES, json=FACEBOOK_PAGES_TWO)
+    account = FACEBOOK_PAGES_TWO["data"][1]["instagram_business_account"]
+    aioclient_mock.get(f"{FACEBOOK_GRAPH}/{account['id']}", json=account)
     entry = MockConfigEntry(
         domain=DOMAIN,
         data={CONF_PLATFORM: "instagram", CONF_ACCESS_TOKEN: "IGold"},
@@ -192,7 +197,8 @@ async def test_instagram_facebook_login_every_account_already_added(hass, aiocli
 
 
 async def test_reconfigure_instagram_to_facebook_login(hass, aioclient_mock):
-    aioclient_mock.get(FACEBOOK_PAGES, json=FACEBOOK_PAGES_TWO)
+    account = FACEBOOK_PAGES_TWO["data"][0]["instagram_business_account"]
+    aioclient_mock.get(f"{FACEBOOK_GRAPH}/{account['id']}", json=account)
     entry = MockConfigEntry(
         domain=DOMAIN,
         data={CONF_PLATFORM: "instagram", CONF_ACCESS_TOKEN: "IGworking"},
@@ -303,3 +309,48 @@ async def test_an_answer_without_account_id_is_refused(hass, aioclient_mock):
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_ACCESS_TOKEN: "ig-token"})
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "cannot_connect"}
+
+
+async def test_unified_login_without_pages(hass, aioclient_mock):
+    """Use the exact account id, including digits beyond JavaScript's safe integer range."""
+    account_id = "17841400000000003"
+    aioclient_mock.get(f"{FACEBOOK_GRAPH}/{account_id}", json={**FACEBOOK_IG, "id": account_id})
+    result = await _start(hass, "instagram")
+    values = {CONF_ACCESS_TOKEN: "EAAdirect", "instagram_id": f" {account_id} "}
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], values)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == f"instagram_{account_id}"
+    assert result["data"]["instagram_id"] == account_id
+    assert aioclient_mock.mock_calls
+    for method, url, _, headers in aioclient_mock.mock_calls:
+        assert method == "GET"
+        assert url.path.endswith(f"/{account_id}")
+        assert "access_token" not in url.query
+        assert headers["Authorization"] == "Bearer EAAdirect"
+    result = await _start(hass, "instagram")
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], values)
+    assert result["reason"] == "already_configured"
+
+
+async def test_unified_login_invalid_or_mismatched_id(hass, aioclient_mock):
+    result = await _start(hass, "instagram")
+    values = {CONF_ACCESS_TOKEN: "EAAdirect", "instagram_id": "me/accounts"}
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], values)
+    assert result["errors"] == {"base": "no_instagram_account"}
+    assert not aioclient_mock.mock_calls
+    aioclient_mock.get(f"{FACEBOOK_GRAPH}/123", json=FACEBOOK_IG)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {**values, "instagram_id": "123"})
+    assert result["errors"] == {"base": "no_instagram_account"}
+
+
+async def test_unified_login_empty_pages_then_enter_id(hass, aioclient_mock):
+    aioclient_mock.get(FACEBOOK_PAGES, json={"data": []})
+    aioclient_mock.get(f"{FACEBOOK_GRAPH}/{FACEBOOK_IG['id']}", json=FACEBOOK_IG)
+    result = await _start(hass, "instagram")
+    values = {CONF_ACCESS_TOKEN: "EAAdirect", "instagram_id": ""}
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], values)
+    assert result["errors"] == {"base": "no_instagram_account"}
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**values, "instagram_id": FACEBOOK_IG["id"]}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY

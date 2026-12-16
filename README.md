@@ -101,6 +101,10 @@ An app in development mode is enough for your own accounts: no app review is nee
 
 **With Facebook Login (Unified Login)** — what Meta offers by default to a new app attached to a business portfolio:
 
+**Without a Facebook Page:** if the system user has direct access to the professional Instagram account, paste the `EAA…` token and the numeric **Instagram account ID** shown under the username in Meta. Use the Instagram account ID, not the business portfolio ID or the username. Social Stats checks the account directly without listing Pages. Reconfigure and reauthentication reuse the saved account ID.
+
+**With a Facebook Page:** leave the account ID blank for automatic discovery.
+
 1. Link the Instagram professional account to a Facebook Page of the portfolio.
 2. In *Business settings → Users → System users*, add a system user, assign it the app and the Page, and **Generate new token** with `instagram_basic` and `pages_show_list` (plus `business_management`), expiring **Never**.
 3. Paste the token (`EAA…`) in Home Assistant. When it reaches several Instagram accounts, pick the one to follow (the accounts already added are not offered again); add one entry per account.

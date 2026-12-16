@@ -25,7 +25,11 @@
         "title": "Instagram-konto",
         "description": "Ett företags- eller kreatörskonto och en Meta-app med Instagram API — inloggning med Instagram (en IG…-token, förnyas automatiskt) eller med Facebook, standard i nya appar (en EAA…-token, helst en systemanvändares token som aldrig upphör).",
         "data": {
-          "access_token": "Åtkomsttoken"
+          "access_token": "Åtkomsttoken",
+          "instagram_id": "Instagram-konto-ID (valfritt)"
+        },
+        "data_description": {
+          "instagram_id": "För en EAA…-token utan Facebook-sida anger du det numeriska ID som Meta visar under användarnamnet. Lämna annars fältet tomt."
         }
       },
       "instagram_account": {
@@ -72,7 +76,7 @@
       "cannot_connect": "Plattformen kan inte nås. Försök igen senare.",
       "rate_limited": "Plattformens kvot är nådd. Försök igen senare.",
       "channel_not_found": "Ingen YouTube-kanal hittades med detta handle, ID eller URL.",
-      "no_instagram_account": "Inget professionellt Instagram-konto är kopplat till den här tokens sidor (eller inte det här kontot)."
+      "no_instagram_account": "Inget matchande professionellt Instagram-konto hittades. Kontrollera ID och tokenbehörigheter."
     },
     "abort": {
       "already_configured": "Det här kontot är redan tillagt.",

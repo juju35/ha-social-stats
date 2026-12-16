@@ -25,7 +25,11 @@
         "title": "Instagram konts",
         "description": "Uzņēmuma vai autora konts un Meta lietotne ar Instagram API — pieteikšanās ar Instagram (IG… marķieris, atjaunojas automātiski) vai ar Facebook, noklusējums jaunām lietotnēm (EAA… marķieris, vēlams sistēmas lietotāja marķieris, kas nekad nebeidzas).",
         "data": {
-          "access_token": "Piekļuves pilnvara"
+          "access_token": "Piekļuves pilnvara",
+          "instagram_id": "Instagram konta ID (neobligāti)"
+        },
+        "data_description": {
+          "instagram_id": "Ja EAA… pilnvarai nav Facebook lapas, ievadiet skaitlisko ID, ko Meta rāda zem lietotājvārda. Citādi atstājiet tukšu."
         }
       },
       "instagram_account": {
@@ -72,7 +76,7 @@
       "cannot_connect": "Platforma nav sasniedzama. Mēģini vēlāk.",
       "rate_limited": "Platformas kvota ir sasniegta. Mēģini vēlāk.",
       "channel_not_found": "Netika atrasts neviens YouTube kanāls ar šo identifikatoru, ID vai URL.",
-      "no_instagram_account": "Ar šī marķiera lapām nav saistīts neviens profesionāls Instagram konts (vai ne šis konts)."
+      "no_instagram_account": "Nav atrasts atbilstošs profesionālais Instagram konts. Pārbaudiet ID un pilnvaras atļaujas."
     },
     "abort": {
       "already_configured": "Šis konts jau ir pievienots.",

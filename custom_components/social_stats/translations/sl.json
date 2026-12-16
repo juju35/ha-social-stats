@@ -25,7 +25,11 @@
         "title": "Račun Instagram",
         "description": "Poslovni ali ustvarjalski račun in aplikacija Meta z Instagram API — prijava z Instagramom (žeton IG…, samodejno obnovljen) ali s Facebookom, privzeto v novih aplikacijah (žeton EAA…, najbolje žeton sistemskega uporabnika, ki nikoli ne poteče).",
         "data": {
-          "access_token": "Dostopni žeton"
+          "access_token": "Dostopni žeton",
+          "instagram_id": "ID računa Instagram (neobvezno)"
+        },
+        "data_description": {
+          "instagram_id": "Za žeton EAA… brez strani Facebook vnesite številčni ID, ki ga Meta prikazuje pod uporabniškim imenom. Sicer pustite prazno."
         }
       },
       "instagram_account": {
@@ -72,7 +76,7 @@
       "cannot_connect": "Platforma ni dosegljiva. Poskusite pozneje.",
       "rate_limited": "Kvota platforme je dosežena. Poskusite pozneje.",
       "channel_not_found": "Ni bilo najdenega kanala YouTube s tem identifikatorjem, ID-jem ali URL-jem.",
-      "no_instagram_account": "S stranmi tega žetona ni povezan noben profesionalni račun Instagram (ali ne ta račun)."
+      "no_instagram_account": "Ustreznega profesionalnega računa Instagram ni mogoče najti. Preverite ID in dovoljenja žetona."
     },
     "abort": {
       "already_configured": "Ta račun je že dodan.",
