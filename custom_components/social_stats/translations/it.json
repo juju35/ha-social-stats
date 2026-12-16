@@ -25,7 +25,11 @@
         "title": "Account Instagram",
         "description": "Un account Business o Creator e un'app Meta con l'API di Instagram — accesso con Instagram (un token IG…, rinnovato automaticamente) o con Facebook, il predefinito delle nuove app (un token EAA…, meglio quello di un utente di sistema che non scade mai).",
         "data": {
-          "access_token": "Token di accesso"
+          "access_token": "Token di accesso",
+          "instagram_id": "ID account Instagram (facoltativo)"
+        },
+        "data_description": {
+          "instagram_id": "Con un token EAA… senza pagina Facebook, inserisci l’ID numerico mostrato da Meta sotto il nome utente. Altrimenti lascia vuoto."
         }
       },
       "instagram_account": {
@@ -72,7 +76,7 @@
       "cannot_connect": "Impossibile raggiungere la piattaforma. Riprova più tardi.",
       "rate_limited": "La quota della piattaforma è esaurita. Riprova più tardi.",
       "channel_not_found": "Nessun canale YouTube trovato con questo handle, ID o URL.",
-      "no_instagram_account": "Nessun account professionale Instagram è collegato alle Pagine di questo token (o non questo account)."
+      "no_instagram_account": "Nessun account Instagram professionale corrispondente. Controlla l’ID e le autorizzazioni del token."
     },
     "abort": {
       "already_configured": "Questo account è già stato aggiunto.",

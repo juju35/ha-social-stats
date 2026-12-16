@@ -25,7 +25,11 @@
         "title": "Cont Instagram",
         "description": "Un cont Business sau Creator și o aplicație Meta cu API-ul Instagram — autentificare Instagram (un token IG…, reînnoit automat) sau Facebook, implicită în aplicațiile noi (un token EAA…, ideal al unui utilizator de sistem care nu expiră niciodată).",
         "data": {
-          "access_token": "Token de acces"
+          "access_token": "Token de acces",
+          "instagram_id": "ID cont Instagram (opțional)"
+        },
+        "data_description": {
+          "instagram_id": "Pentru un token EAA… fără pagină Facebook, introdu ID-ul numeric afișat de Meta sub numele de utilizator. Altfel lasă câmpul gol."
         }
       },
       "instagram_account": {
@@ -72,7 +76,7 @@
       "cannot_connect": "Platforma nu poate fi contactată. Încearcă mai târziu.",
       "rate_limited": "Cota platformei a fost atinsă. Încearcă mai târziu.",
       "channel_not_found": "Nu s-a găsit niciun canal YouTube cu acest identificator, ID sau URL.",
-      "no_instagram_account": "Niciun cont profesional Instagram nu este legat de Paginile acestui token (sau nu acest cont)."
+      "no_instagram_account": "Nu s-a găsit un cont profesional Instagram corespunzător. Verifică ID-ul și permisiunile tokenului."
     },
     "abort": {
       "already_configured": "Acest cont este deja adăugat.",

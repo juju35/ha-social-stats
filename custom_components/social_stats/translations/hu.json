@@ -25,7 +25,11 @@
         "title": "Instagram-fiók",
         "description": "Üzleti vagy alkotói fiók és egy Meta-alkalmazás az Instagram API-val — Instagram-bejelentkezés (IG… token, automatikusan megújul) vagy Facebook-bejelentkezés, az új alkalmazások alapértelmezése (EAA… token, lehetőleg egy soha le nem járó rendszerfelhasználói token).",
         "data": {
-          "access_token": "Hozzáférési token"
+          "access_token": "Hozzáférési token",
+          "instagram_id": "Instagram-fiók azonosítója (nem kötelező)"
+        },
+        "data_description": {
+          "instagram_id": "Facebook-oldal nélküli EAA… token esetén adja meg a Meta által a felhasználónév alatt megjelenített számot. Egyébként hagyja üresen."
         }
       },
       "instagram_account": {
@@ -72,7 +76,7 @@
       "cannot_connect": "A platform nem érhető el. Próbáld újra később.",
       "rate_limited": "Elfogyott a platform kvótája. Próbáld újra később.",
       "channel_not_found": "Nem található YouTube-csatorna ezzel az azonosítóval, ID-val vagy URL-lel.",
-      "no_instagram_account": "Ennek a tokennek az oldalaihoz nem kapcsolódik szakmai Instagram-fiók (vagy nem ez a fiók)."
+      "no_instagram_account": "Nem található megfelelő professzionális Instagram-fiók. Ellenőrizze az azonosítót és a token engedélyeit."
     },
     "abort": {
       "already_configured": "Ez a fiók már hozzá van adva.",

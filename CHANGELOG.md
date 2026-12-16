@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 - 2026-12-16
+
+### Fixes
+- Unified Login without a Facebook Page: supply the Instagram account ID with the EAA… token. Reauthentication and reconfiguration also read the known account directly (#12).
+
 ## 1.3.0 - 2026-12-13
 
 ### Features

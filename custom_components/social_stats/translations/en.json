@@ -25,7 +25,11 @@
         "title": "Instagram account",
         "description": "A Business or Creator account and a Meta app with the Instagram API — Instagram Login (an IG… token, refreshed automatically) or Facebook Login, the default of new apps (an EAA… token, best a system user's token that never expires).",
         "data": {
-          "access_token": "Access token"
+          "access_token": "Access token",
+          "instagram_id": "Instagram account ID (optional)"
+        },
+        "data_description": {
+          "instagram_id": "For an EAA… token without a Facebook Page, enter the numeric ID Meta shows below the username. Otherwise leave this blank."
         }
       },
       "instagram_account": {
@@ -72,7 +76,7 @@
       "cannot_connect": "Cannot reach the platform. Try again later.",
       "rate_limited": "The platform's quota is reached. Try again later.",
       "channel_not_found": "No YouTube channel found with this handle, ID or URL.",
-      "no_instagram_account": "No Instagram professional account is linked to the Pages of this token (or not this account)."
+      "no_instagram_account": "No matching professional Instagram account found. Check the account ID and token permissions."
     },
     "abort": {
       "already_configured": "This account is already added.",

@@ -61,7 +61,8 @@ TEXT = TextSelector()
 
 YOUTUBE_SCHEMA = vol.Schema({vol.Required(CONF_API_KEY): SECRET, vol.Required(CONF_CHANNEL): TEXT})
 YOUTUBE_REAUTH_SCHEMA = vol.Schema({vol.Required(CONF_API_KEY): SECRET})
-INSTAGRAM_SCHEMA = vol.Schema({vol.Required(CONF_ACCESS_TOKEN): SECRET})
+INSTAGRAM_REAUTH_SCHEMA = vol.Schema({vol.Required(CONF_ACCESS_TOKEN): SECRET})
+INSTAGRAM_SCHEMA = INSTAGRAM_REAUTH_SCHEMA.extend({vol.Optional(CONF_INSTAGRAM_ID): TEXT})
 TIKTOK_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_CLIENT_KEY): TEXT,
@@ -132,24 +133,27 @@ class SocialStatsConfigFlow(ConfigFlow, domain=DOMAIN):
         if platform == PLATFORM_INSTAGRAM:
             token = values[CONF_ACCESS_TOKEN]
             if is_facebook_token(token):
-                # Facebook Login: the account is one of those linked to the token's Pages, the one asked for (the
-                # account picked, the entry's on reauth), else the only one.
-                accounts = await InstagramApi(session, token).linked_accounts()
+                # A system user can be assigned an Instagram account directly, without any Page.
+                # A known id (also on reauth/reconfigure) uses the same endpoint as polling.
                 wanted = values.get(CONF_INSTAGRAM_ID)
                 if wanted:
-                    accounts = [a for a in accounts if a["account_id"] == str(wanted)]
-                elif self.source == SOURCE_USER:
-                    # Adding: the accounts already added are not offered again (one left is taken directly).
-                    added = self._async_current_ids(include_ignore=False)
-                    fresh = [a for a in accounts if _unique_id(platform, a["account_id"]) not in added]
-                    if not fresh and accounts:
-                        raise AbortFlow("already_configured")
-                    accounts = fresh
-                if not accounts:
-                    raise InstagramAccountNotFoundError("No Instagram account linked to this token")
-                if len(accounts) > 1:
-                    raise InstagramChoice(accounts)
-                account = accounts[0]
+                    if not wanted.isascii() or not wanted.isdecimal():
+                        raise InstagramAccountNotFoundError("Expected a numeric Instagram account id")
+                    account = await InstagramApi(session, token, wanted).get_account()
+                    if account["account_id"] != wanted or not account["username"]:
+                        raise InstagramAccountNotFoundError("Unexpected Instagram account")
+                else:
+                    accounts = await InstagramApi(session, token).linked_accounts()
+                    if not accounts:
+                        raise InstagramAccountNotFoundError("No Instagram account linked to this token")
+                    if self.source == SOURCE_USER:
+                        added = self._async_current_ids(include_ignore=False)
+                        accounts = [a for a in accounts if _unique_id(platform, a["account_id"]) not in added]
+                        if not accounts:
+                            raise AbortFlow("already_configured")
+                    if len(accounts) > 1:
+                        raise InstagramChoice(accounts)
+                    account = accounts[0]
                 return account, {
                     CONF_PLATFORM: platform,
                     CONF_ACCESS_TOKEN: token,
@@ -240,7 +244,7 @@ class SocialStatsConfigFlow(ConfigFlow, domain=DOMAIN):
         platform = entry.data[CONF_PLATFORM]
         schema = {
             PLATFORM_YOUTUBE: YOUTUBE_REAUTH_SCHEMA,
-            PLATFORM_INSTAGRAM: INSTAGRAM_SCHEMA,
+            PLATFORM_INSTAGRAM: INSTAGRAM_REAUTH_SCHEMA,
             PLATFORM_TIKTOK: TIKTOK_SCHEMA,
         }[platform]
         errors: dict[str, str] = {}

@@ -25,7 +25,11 @@
         "title": "Účet Instagram",
         "description": "Firemní nebo tvůrčí účet a aplikace Meta s Instagram API — přihlášení přes Instagram (token IG…, obnovuje se automaticky) nebo přes Facebook, výchozí v nových aplikacích (token EAA…, nejlépe token systémového uživatele, který nikdy nevyprší).",
         "data": {
-          "access_token": "Přístupový token"
+          "access_token": "Přístupový token",
+          "instagram_id": "ID účtu Instagram (volitelné)"
+        },
+        "data_description": {
+          "instagram_id": "Pro token EAA… bez stránky na Facebooku zadejte číselné ID, které Meta zobrazuje pod uživatelským jménem. Jinak nechte prázdné."
         }
       },
       "instagram_account": {
@@ -72,7 +76,7 @@
       "cannot_connect": "Platforma je nedostupná. Zkuste to později.",
       "rate_limited": "Kvóta platformy je vyčerpána. Zkuste to později.",
       "channel_not_found": "Nebyl nalezen žádný kanál YouTube s tímto identifikátorem, ID nebo URL.",
-      "no_instagram_account": "Se stránkami tohoto tokenu není propojen žádný profesionální účet Instagram (nebo ne tento účet)."
+      "no_instagram_account": "Nebyl nalezen odpovídající profesionální účet Instagram. Zkontrolujte ID a oprávnění tokenu."
     },
     "abort": {
       "already_configured": "Tento účet je již přidán.",
