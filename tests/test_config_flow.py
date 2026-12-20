@@ -48,6 +48,16 @@ async def _start(hass: HomeAssistant, platform: str):
     return await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": platform})
 
 
+async def _unload_after_reload(hass: HomeAssistant, entry: MockConfigEntry) -> None:
+    """Let the reload scheduled by a successful reauth/reconfigure finish, then unload the entry.
+
+    Otherwise the coordinator it sets up can leave its refresh timer behind (lingering timer at teardown).
+    """
+    await hass.async_block_till_done()
+    await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+
+
 async def test_youtube(hass, aioclient_mock):
     aioclient_mock.get(YOUTUBE_CHANNELS, json=YOUTUBE_OK)
     result = await _start(hass, "youtube")
@@ -175,6 +185,7 @@ async def test_reauth_instagram_to_facebook_login(hass, aioclient_mock):
         CONF_ACCESS_TOKEN: "EAAsystem",
         "instagram_id": "17841400000000001",
     }
+    await _unload_after_reload(hass, entry)
 
 
 async def test_instagram_facebook_login_skips_the_accounts_already_added(hass, aioclient_mock):
@@ -216,6 +227,7 @@ async def test_reconfigure_instagram_to_facebook_login(hass, aioclient_mock):
         CONF_ACCESS_TOKEN: "EAAsystem",
         "instagram_id": "17841400000000000",
     }
+    await _unload_after_reload(hass, entry)
 
 
 async def test_reconfigure_with_another_account(hass, aioclient_mock):
@@ -278,6 +290,7 @@ async def test_reauth_youtube(hass, aioclient_mock):
     assert result["reason"] == "reauth_successful"
     assert entry.data[CONF_API_KEY] == "new-key"
     assert entry.data[CONF_CHANNEL_ID] == CHANNEL_ID
+    await _unload_after_reload(hass, entry)
 
 
 async def test_reauth_with_another_account(hass, aioclient_mock):
