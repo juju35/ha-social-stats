@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 - 2026-12-20
+
+### Maintenance
+- Tests: the entry reloaded by a successful reauthentication or reconfiguration is unloaded at the end of the test, so that its refresh timer no longer lingers.
+
 ## 1.3.1 - 2026-12-16
 
 ### Fixes
