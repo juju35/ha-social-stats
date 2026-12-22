@@ -38,7 +38,7 @@ export function socialBubbles() {
 export var socialScene = (uid) =>
   '<svg class="scene" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">' +
   '<g class="stars">' + SOCIAL_STARS.map((s, i) => `<circle class="${i % 3 ? '' : 'tw'}" cx="${s[0]}" cy="${s[1]}" r=".6"/>`).join('') + '</g>' +
-  '<g class="sun"><circle cx="139" cy="11" r="8.5" opacity=".28"/><circle cx="139" cy="11" r="5.5"/></g>' +
+  '<g class="sun"><circle cx="139" cy="11" r="8.5" opacity=".28"/><circle cx="139" cy="11" r="5.5"/><g transform="translate(139 11) scale(0.55)"><path d="M0 -12v-4M0 12v4M-12 0h-4M12 0h4M-8.5 -8.5l-2.8 -2.8M8.5 -8.5l2.8 -2.8M-8.5 8.5l-2.8 2.8M8.5 8.5l2.8 2.8" fill="none" stroke="#ffb512" stroke-width="2.2" stroke-linecap="round"/><path d="M-7 -3Q-5 -8 1 -8" fill="none" stroke="#fff5bf" stroke-linecap="round" stroke-width="1.5"/></g></g>' +
   `<mask id="social-moon-${uid}"><rect width="200" height="80" fill="#fff"/><circle cx="142" cy="8.8" r="4.6" fill="#000"/></mask>` +
   `<g class="moon"><circle cx="139" cy="11" r="8" opacity=".12"/><circle cx="139" cy="11" r="5.2" mask="url(#social-moon-${uid})"/></g>` +
   '<g class="clouds">' + socialCloud('c1', 66, 14, 0.9) + socialCloud('c2', 30, 30, 0.6) + '</g>' +

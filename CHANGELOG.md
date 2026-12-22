@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 - 2026-12-22
+
+### Features
+- Add detail to the social dashboard in the illustrated header.
+
 ## 1.3.2 - 2026-12-20
 
 ### Maintenance
