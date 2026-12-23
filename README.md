@@ -225,7 +225,7 @@ Python tests live in `tests/` (pytest); the cards' JavaScript tests live in `tes
 
 1. Bump the version in `custom_components/social_stats/manifest.json` and `SOCIAL_CARD_VERSION` in `src/social-card/card-picker.js`
 2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-social-stats/blob/main/CHANGELOG.md)
-3. Merge a `feat` or `fix` pull request into `main`: the **Release** workflow creates the tag and the GitHub release with the changelog sections as notes
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it creates the tag and the GitHub release with the changelog sections as notes
 
 ## Translations
 
