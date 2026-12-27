@@ -342,18 +342,27 @@ export class SocialCard extends HTMLElement {
     this._fitPill();
   }
 
-  // The status pill stays right after the title while the whole title fits beside it; otherwise it takes a line of
-  // its own under the subtitle. Measured after layout, so that it holds in every language and width.
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
   _fitPill() {
     if (typeof requestAnimationFrame !== 'function') return;
     cancelAnimationFrame(this._fitFrame);
     this._fitFrame = requestAnimationFrame(() => {
-      var titles = this._root?.querySelector('.titles');
-      var name = titles?.querySelector('.name');
-      if (!titles || !name || !titles.classList) return;
-      titles.classList.remove('below');
-      if (socialTextWidth(name) > name.getBoundingClientRect().width + 0.05) titles.classList.add('below');
+      this.style.minHeight = `${this._fitHeight || 0}px`;
+      this._measurePill();
+      this.style.minHeight = '';
+      this._fitHeight = this.offsetHeight;
     });
+  }
+
+  // The status pill stays right after the title while the whole title fits beside it; otherwise it takes a line of
+  // its own under the subtitle. Measured after layout, so that it holds in every language and width.
+  _measurePill() {
+    var titles = this._root?.querySelector('.titles');
+    var name = titles?.querySelector('.name');
+    if (!titles || !name || !titles.classList) return;
+    titles.classList.remove('below');
+    if (socialTextWidth(name) > name.getBoundingClientRect().width + 0.05) titles.classList.add('below');
   }
 
   // The mini card's account: the configured entity, else the first one with a count.
