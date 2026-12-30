@@ -81,6 +81,8 @@ jobs:
       - name: Build zip and notes
         if: steps.version.outputs.exists == 'false'
         run: |
+          # Home Assistant does not compress the files it serves, but gives the .gz next to one to the browsers that take it
+          find custom_components/social_stats -name '*.js' -exec gzip -9 -n -k {} +
           (cd custom_components/social_stats && zip -r ../../social_stats.zip . -x "__pycache__/*")
           .github/scripts/release-notes.sh "${{ steps.version.outputs.version }}" "${{ steps.version.outputs.previous }}" > notes.md
           test -s notes.md
