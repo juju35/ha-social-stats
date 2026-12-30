@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Performance
+- The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.
 - The card shows faster the first time after an update, away from home above all: Home Assistant now sends the files of the integration compressed, 30 KB instead of 110 KB
 
 ## 1.4.1 - 2026-12-27
