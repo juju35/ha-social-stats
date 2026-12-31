@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-social-stats/main/custom_components/social_stats/brand/icon.png" alt="Social Stats" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-social-stats">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 <p align="center">
   <a href="https://www.youtube.com"><img src="https://raw.githubusercontent.com/juju35/ha-social-stats/main/images/youtube.svg" alt="YouTube" height="32"></a>&nbsp;&nbsp;&nbsp;
   <a href="https://www.instagram.com"><img src="https://raw.githubusercontent.com/juju35/ha-social-stats/main/images/instagram.svg" alt="Instagram" height="32"></a>&nbsp;&nbsp;&nbsp;
