@@ -40,6 +40,7 @@ export default {
     show_title: 'Mostrar el título',
     show_refresh: 'Botón de actualizar',
     show_goal: 'Mostrar la meta',
+    animations: 'Animaciones',
     illustration: 'Ilustración',
     illustration_background: 'Fondo de la ilustración',
     illustration_theme: 'Tema de la ilustración',

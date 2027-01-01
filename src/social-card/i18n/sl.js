@@ -40,6 +40,7 @@ export default {
     show_title: 'Prikaži naslov',
     show_refresh: 'Gumb za osvežitev',
     show_goal: 'Prikaži cilj',
+    animations: 'Animacije',
     illustration: 'Ilustracija',
     illustration_background: 'Ozadje ilustracije',
     illustration_theme: 'Tema ilustracije',

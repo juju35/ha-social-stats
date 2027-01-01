@@ -30,6 +30,7 @@ export function socialEditorSchema(t, mini) {
         { name: 'show_refresh', selector: { boolean: {} } },
         { name: 'show_goal', selector: { boolean: {} } },
         { name: 'illustration', selector: { boolean: {} } },
+        { name: 'animations', selector: { boolean: {} } },
         { name: 'illustration_background', selector: { boolean: {} } },
       ],
     },

@@ -40,6 +40,7 @@ export default {
     show_title: 'Zobraziť názov',
     show_refresh: 'Tlačidlo obnovenia',
     show_goal: 'Zobraziť cieľ',
+    animations: 'Animácie',
     illustration: 'Ilustrácia',
     illustration_background: 'Pozadie ilustrácie',
     illustration_theme: 'Téma ilustrácie',

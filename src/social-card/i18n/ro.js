@@ -40,6 +40,7 @@ export default {
     show_title: 'Afișează titlul',
     show_refresh: 'Buton de reîmprospătare',
     show_goal: 'Afișează obiectivul',
+    animations: 'Animații',
     illustration: 'Ilustrație',
     illustration_background: 'Fundalul ilustrației',
     illustration_theme: 'Tema ilustrației',

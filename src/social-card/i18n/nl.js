@@ -40,6 +40,7 @@ export default {
     show_title: 'Titel tonen',
     show_refresh: 'Vernieuwknop',
     show_goal: 'Doel tonen',
+    animations: 'Animaties',
     illustration: 'Illustratie',
     illustration_background: 'Achtergrond van de illustratie',
     illustration_theme: 'Thema van de illustratie',

@@ -40,6 +40,7 @@ export default {
     show_title: 'Показывать заголовок',
     show_refresh: 'Кнопка обновления',
     show_goal: 'Показывать цель',
+    animations: 'Анимации',
     illustration: 'Иллюстрация',
     illustration_background: 'Фон иллюстрации',
     illustration_theme: 'Тема иллюстрации',

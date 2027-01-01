@@ -40,6 +40,7 @@ export default {
     show_title: 'Прикажи наслов',
     show_refresh: 'Дугме за освежавање',
     show_goal: 'Прикажи циљ',
+    animations: 'Анимације',
     illustration: 'Илустрација',
     illustration_background: 'Позадина илустрације',
     illustration_theme: 'Тема илустрације',

@@ -40,6 +40,7 @@ export default {
     show_title: 'Показване на заглавието',
     show_refresh: 'Бутон за опресняване',
     show_goal: 'Показване на целта',
+    animations: 'Анимации',
     illustration: 'Илюстрация',
     illustration_background: 'Фон на илюстрацията',
     illustration_theme: 'Тема на илюстрацията',

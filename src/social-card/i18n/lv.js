@@ -40,6 +40,7 @@ export default {
     show_title: 'Rādīt virsrakstu',
     show_refresh: 'Atsvaidzināšanas poga',
     show_goal: 'Rādīt mērķi',
+    animations: 'Animācijas',
     illustration: 'Ilustrācija',
     illustration_background: 'Ilustrācijas fons',
     illustration_theme: 'Ilustrācijas tēma',
