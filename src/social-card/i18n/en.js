@@ -40,6 +40,7 @@ export default {
     show_title: 'Show the title',
     show_refresh: 'Refresh button',
     show_goal: 'Show the goal',
+    animations: 'Animations',
     illustration: 'Illustration',
     illustration_background: 'Illustration background',
     illustration_theme: 'Illustration theme',

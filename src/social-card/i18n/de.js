@@ -40,6 +40,7 @@ export default {
     show_title: 'Titel anzeigen',
     show_refresh: 'Aktualisieren-Schaltfläche',
     show_goal: 'Ziel anzeigen',
+    animations: 'Animationen',
     illustration: 'Illustration',
     illustration_background: 'Hintergrund der Illustration',
     illustration_theme: 'Thema der Illustration',

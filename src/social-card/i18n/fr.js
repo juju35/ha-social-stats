@@ -40,6 +40,7 @@ export default {
     show_title: 'Afficher le titre',
     show_refresh: 'Bouton d\'actualisation',
     show_goal: 'Afficher le palier',
+    animations: 'Animations',
     illustration: 'Illustration',
     illustration_background: 'Fond de l\'illustration',
     illustration_theme: 'Thème de l\'illustration',

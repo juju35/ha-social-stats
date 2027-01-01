@@ -40,6 +40,7 @@ export default {
     show_title: 'Εμφάνιση τίτλου',
     show_refresh: 'Κουμπί ανανέωσης',
     show_goal: 'Εμφάνιση στόχου',
+    animations: 'Κινούμενα σχέδια',
     illustration: 'Εικονογράφηση',
     illustration_background: 'Φόντο εικονογράφησης',
     illustration_theme: 'Θέμα εικονογράφησης',

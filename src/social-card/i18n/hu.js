@@ -40,6 +40,7 @@ export default {
     show_title: 'Cím megjelenítése',
     show_refresh: 'Frissítés gomb',
     show_goal: 'Cél megjelenítése',
+    animations: 'Animációk',
     illustration: 'Illusztráció',
     illustration_background: 'Illusztráció háttere',
     illustration_theme: 'Illusztráció témája',

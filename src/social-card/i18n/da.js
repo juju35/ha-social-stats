@@ -40,6 +40,7 @@ export default {
     show_title: 'Vis titlen',
     show_refresh: 'Opdateringsknap',
     show_goal: 'Vis målet',
+    animations: 'Animationer',
     illustration: 'Illustration',
     illustration_background: 'Illustrationens baggrund',
     illustration_theme: 'Illustrationens tema',

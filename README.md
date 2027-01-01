@@ -147,6 +147,7 @@ period: 7d
 | `show_refresh` | `true` | Refresh button (calls `social_stats.refresh`) |
 | `show_goal` | `true` | Goal and its progress bar on the tiles |
 | `illustration` | `true` | Animated creator corner as header |
+| `animations` | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_background` | `true` | `false` keeps the corner without the sky, on the card's own background |
 | `illustration_theme` | `auto` | `auto` (Home Assistant's theme), `day` or `night` |
 | `language` | Home Assistant's | Force a language of the card |
